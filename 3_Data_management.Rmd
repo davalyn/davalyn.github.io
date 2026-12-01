@@ -10,7 +10,7 @@ For this assignment, I applied the Guerilla Analytics data management principles
 
 The folder structure was inspected using the `dir_tree()` function from the `fs` package.
 
-```{r screenshot-structure, echo=FALSE, out.width="80%", fig.align="center"}
+```{r screenshot-structure, echo=FALSE, out.width="80%"}
 knitr::include_graphics("images/folder_structure1.png")
 ```
 
@@ -18,7 +18,7 @@ knitr::include_graphics("images/folder_structure1.png")
 
 The README file provides an overview of the folder structure and explains where the different files are stored.
 
-```{r screenshot-readme1, echo=FALSE, out.width="70%", fig.align="center"}
+```{r screenshot-readme1, echo=FALSE, out.width="70%"}
 knitr::include_graphics("images/readme1.png")
 ```
 
@@ -30,7 +30,7 @@ I also applied the Guerilla Analytics data management principles to my DSFB2 por
 
 The folder structure of my portfolio repository was inspected using the `dir_tree()` function from the `fs` package.
 
-```{r portfolio-structure, echo=FALSE, out.width="50%", fig.align="center"}
+```{r portfolio-structure, echo=FALSE, out.width="50%"}
 knitr::include_graphics("images/folder_structure2.png")
 ```
 
@@ -38,6 +38,6 @@ knitr::include_graphics("images/folder_structure2.png")
 
 The README file describes the contents of my portfolio repository and provides an overview of its organisation.
 
-```{r screenshot-readme2, echo=FALSE, out.width="80%", fig.align="center"}
+```{r screenshot-readme2, echo=FALSE, out.width="80%"}
 knitr::include_graphics("images/readme2.png")
 ```
