@@ -57,6 +57,29 @@
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
 
 </head>
 
@@ -162,8 +185,12 @@
 <li class="chapter" data-level="6.7" data-path="r-package.html"><a href="r-package.html#publishing-on-github"><i class="fa fa-check"></i><b>6.7</b> Publishing on GitHub</a></li>
 <li class="chapter" data-level="6.8" data-path="r-package.html"><a href="r-package.html#reflection"><i class="fa fa-check"></i><b>6.8</b> Reflection</a></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a></li>
+<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a>
+<ul>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+</ul></li>
 <li class="chapter" data-level="8" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>8</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="" data-path="references-1.html"><a href="references-1.html"><i class="fa fa-check"></i>References</a></li>
 </ul>
 
       </nav>
@@ -183,7 +210,36 @@
             <section class="normal" id="section-">
 <div id="references" class="section level1 hasAnchor" number="7">
 <h1><span class="header-section-number">7</span> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introduction-1" class="section level2 unnumbered hasAnchor">
+<h2>Introduction<a href="references.html#introduction-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Artificial intelligence (AI) is increasingly being applied in medical imaging and radiology. AI algorithms, particularly deep learning methods, can analyse medical images and identify patterns that may support radiologists in detecting and characterising diseases. In addition to supporting diagnostic tasks, AI has the potential to influence different stages of the radiology workflow, including image interpretation, examination planning and clinical decision-making <span class="citation">(<a href="#ref-hosny2018">Hosny et al. 2018</a>; <a href="#ref-strohm2020">Strohm et al. 2020</a>)</span>. However, introducing AI into clinical practice involves more than demonstrating that an algorithm performs well. Hospitals must also consider whether its implementation is technically feasible, organisationally appropriate and economically beneficial.</p>
+<p>Health technology assessment (HTA) provides a framework for evaluating the added value of new healthcare technologies. It involves a systematic and multidisciplinary assessment of medical, economic, organisational, social and ethical aspects. This helps healthcare organisations and policymakers make evidence-based decisions about adopting new technologies <span class="citation">(<a href="#ref-council2025">Council of the European Union 2025</a>)</span>. For AI applications in radiology, economic evaluation is particularly relevant because implementation may involve development or licensing costs, integration into existing systems, staff training, maintenance and ongoing management. Potential benefits, such as reduced workload or time savings for radiologists, should be considered alongside these costs.</p>
+<p>Despite the growing interest in AI in radiology, its economic value is not always clear. Research has identified several factors that influence whether AI applications provide economic benefits, including the complexity of the task, diagnostic performance, examination volume and the chosen implementation model <span class="citation">(<a href="#ref-molwitz2025">Molwitz et al. 2026</a>)</span>. Recent systematic reviews also highlight that economic evaluations of radiology AI remain limited and vary considerably in their methods and outcome measures. In particular, more evidence is needed on productivity, workflow efficiency and the financial consequences of implementation in real-world healthcare settings <span class="citation">(<a href="#ref-gregory2026">Gregory et al. 2026</a>; <a href="#ref-brin2026">Brin and Tau 2026</a>)</span>. Furthermore, implementation in Dutch hospitals can be affected by technical performance, organisational processes and the perceived added value of AI for healthcare professionals <span class="citation">(<a href="#ref-strohm2020">Strohm et al. 2020</a>)</span>.</p>
+<p>The aim of this Projecticum project is to convert an existing Excel-based health technology assessment model for the implementation of AI in hospital radiology into a reproducible and accessible software solution using R. The model estimates the costs associated with the development, implementation and maintenance of an AI application, and compares these costs with potential savings in radiology workflows. The project involves translating the calculations from Excel into R, structuring the code into an R package and developing an interactive Shiny dashboard through which users can adjust model parameters and explore the resulting economic outcomes. The R implementation and dashboard will be checked against the original Excel model to assess whether they produce consistent results.</p>
+<p>By making the model reproducible, transparent and easier to use, this project aims to support the exploration of the financial implications of implementing AI in radiology. It does not determine whether a specific AI application is clinically effective; rather, it provides an accessible tool for examining the economic assumptions and outcomes that may inform decisions about its implementation.</p>
 
+</div>
+</div>
+<h3>References<a href="references-1.html#references-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-brin2026" class="csl-entry">
+Brin, Dana, and Noam Tau. 2026. <span>“Cost-Effectiveness of Artificial Intelligence Tools in Radiology: A Systematic Review.”</span> <em>European Radiology</em> 36 (5): 3755–65. <a href="https://doi.org/10.1007/s00330-025-12242-4">https://doi.org/10.1007/s00330-025-12242-4</a>.
+</div>
+<div id="ref-council2025" class="csl-entry">
+Council of the European Union. 2025. <span>“Health Technology Assessment.”</span> <a href="https://www.consilium.europa.eu/en/policies/health-technology-assessment/">https://www.consilium.europa.eu/en/policies/health-technology-assessment/</a>.
+</div>
+<div id="ref-gregory2026" class="csl-entry">
+Gregory, Lucy, Felicity Lock, Hugh Harvey, and Federica Zanca. 2026. <span>“Economic Evaluations of AI Applications in Radiology: A Systematic Review.”</span> <em>European Radiology</em> 36 (7): 6193–203. <a href="https://doi.org/10.1007/s00330-025-12308-3">https://doi.org/10.1007/s00330-025-12308-3</a>.
+</div>
+<div id="ref-hosny2018" class="csl-entry">
+Hosny, Ahmed, Chintan Parmar, John Quackenbush, Lawrence H. Schwartz, and Hugo J. W. L. Aerts. 2018. <span>“Artificial Intelligence in Radiology.”</span> <em>Nature Reviews Cancer</em> 18: 500–510. <a href="https://doi.org/10.1038/s41568-018-0016-5">https://doi.org/10.1038/s41568-018-0016-5</a>.
+</div>
+<div id="ref-molwitz2025" class="csl-entry">
+Molwitz, Isabel, Inka Ristow, Jennifer Erley, Tugba Akinci D’Antonoli, Ali S. Tejani, Michail E. Klontzas, Merel Huisman, Gerhard Adam, Stephan Nüesch, and Lisa Adams. 2026. <span>“Economic Value of AI in Radiology: A Systematic Review.”</span> <em>Radiology: Artificial Intelligence</em> 8 (1). <a href="https://doi.org/10.1148/ryai.250090">https://doi.org/10.1148/ryai.250090</a>.
+</div>
+<div id="ref-strohm2020" class="csl-entry">
+Strohm, Lea, Charisma Hehakaya, Erik R. Ranschaert, Wouter P. C. Boon, and Ellen H. M. Moors. 2020. <span>“Implementation of Artificial Intelligence (AI) Applications in Radiology: Hindering and Facilitating Factors.”</span> <em>European Radiology</em> 30 (10): 5525–32. <a href="https://doi.org/10.1007/s00330-020-06946-y">https://doi.org/10.1007/s00330-020-06946-y</a>.
+</div>
 </div>
             </section>
 
