@@ -66,3 +66,4 @@ vignette
 publishing-on-github
 reflection
 parameterized-rmarkdown
+references
