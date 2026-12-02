@@ -10,13 +10,13 @@ For this assignment, I applied the Guerilla Analytics data management principles
 
 The folder structure was inspected using the `dir_tree()` function from the `fs` package.
 
-<img src="images/folder_structure1.png" alt="" width="80%" style="display: block; margin: auto;" />
+<img src="images/folder_structure1.png" alt="" width="80%" />
 
 ### README file
 
 The README file provides an overview of the folder structure and explains where the different files are stored.
 
-<img src="images/readme1.png" alt="" width="70%" style="display: block; margin: auto;" />
+<img src="images/readme1.png" alt="" width="70%" />
 
 ## Portfolio repository
 
@@ -26,10 +26,10 @@ I also applied the Guerilla Analytics data management principles to my DSFB2 por
 
 The folder structure of my portfolio repository was inspected using the `dir_tree()` function from the `fs` package.
 
-<img src="images/folder_structure2.png" alt="" width="50%" style="display: block; margin: auto;" />
+<img src="images/folder_structure2.png" alt="" width="50%" />
 
 ### README file
 
 The README file describes the contents of my portfolio repository and provides an overview of its organisation.
 
-<img src="images/readme2.png" alt="" width="80%" style="display: block; margin: auto;" />
+<img src="images/readme2.png" alt="" width="80%" />
