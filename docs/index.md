@@ -4,7 +4,6 @@ output: bookdown::gitbook
 bibliography: references.bib
 link-citations: true
 ---
----
 
 <div style="text-align: center;">
 
