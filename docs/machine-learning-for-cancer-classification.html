@@ -122,6 +122,29 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 </style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
 
 </head>
 
@@ -227,7 +250,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.7" data-path="r-package.html"><a href="r-package.html#publishing-on-github"><i class="fa fa-check"></i><b>6.7</b> Publishing on GitHub</a></li>
 <li class="chapter" data-level="6.8" data-path="r-package.html"><a href="r-package.html#reflection"><i class="fa fa-check"></i><b>6.8</b> Reflection</a></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>7</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a>
+<ul>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>8</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="" data-path="references-1.html"><a href="references-1.html"><i class="fa fa-check"></i>References</a></li>
 </ul>
 
       </nav>
@@ -485,55 +513,60 @@ How are you going to demonstrate that you have mastered this skill?
 <span id="cb26-4"><a href="machine-learning-for-cancer-classification.html#cb26-4" tabindex="-1"></a></span>
 <span id="cb26-5"><a href="machine-learning-for-cancer-classification.html#cb26-5" tabindex="-1"></a><span class="co"># Calculate ROC curve</span></span>
 <span id="cb26-6"><a href="machine-learning-for-cancer-classification.html#cb26-6" tabindex="-1"></a>roc_model <span class="ot">&lt;-</span> <span class="fu">roc</span>(y_test, probabilities,</span>
-<span id="cb26-7"><a href="machine-learning-for-cancer-classification.html#cb26-7" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Healthy control&quot;</span>, <span class="st">&quot;COVID19&quot;</span>))</span>
-<span id="cb26-8"><a href="machine-learning-for-cancer-classification.html#cb26-8" tabindex="-1"></a></span>
-<span id="cb26-9"><a href="machine-learning-for-cancer-classification.html#cb26-9" tabindex="-1"></a><span class="co"># Calculate AUC</span></span>
-<span id="cb26-10"><a href="machine-learning-for-cancer-classification.html#cb26-10" tabindex="-1"></a><span class="fu">auc</span>(roc_model)</span></code></pre></div>
+<span id="cb26-7"><a href="machine-learning-for-cancer-classification.html#cb26-7" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Healthy control&quot;</span>, <span class="st">&quot;COVID19&quot;</span>),</span>
+<span id="cb26-8"><a href="machine-learning-for-cancer-classification.html#cb26-8" tabindex="-1"></a>                 <span class="at">direction =</span> <span class="st">&quot;&lt;&quot;</span>)</span>
+<span id="cb26-9"><a href="machine-learning-for-cancer-classification.html#cb26-9" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="machine-learning-for-cancer-classification.html#cb26-10" tabindex="-1"></a><span class="co"># Calculate AUC and confidence interval</span></span>
+<span id="cb26-11"><a href="machine-learning-for-cancer-classification.html#cb26-11" tabindex="-1"></a><span class="fu">auc</span>(roc_model)</span></code></pre></div>
 <pre><code>## Area under the curve: 0.9792</code></pre>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="machine-learning-for-cancer-classification.html#cb28-1" tabindex="-1"></a><span class="co"># Plot ROC curve</span></span>
-<span id="cb28-2"><a href="machine-learning-for-cancer-classification.html#cb28-2" tabindex="-1"></a><span class="fu">plot</span>(roc_model, </span>
-<span id="cb28-3"><a href="machine-learning-for-cancer-classification.html#cb28-3" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;ROC Curve - Random Forest&quot;</span>, </span>
-<span id="cb28-4"><a href="machine-learning-for-cancer-classification.html#cb28-4" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">print.auc =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="machine-learning-for-cancer-classification.html#cb28-1" tabindex="-1"></a><span class="fu">ci.auc</span>(roc_model, <span class="at">method =</span> <span class="st">&quot;delong&quot;</span>)</span></code></pre></div>
+<pre><code>## 95% CI: 0.9214-1 (DeLong)</code></pre>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="machine-learning-for-cancer-classification.html#cb30-1" tabindex="-1"></a><span class="co"># Plot ROC curve</span></span>
+<span id="cb30-2"><a href="machine-learning-for-cancer-classification.html#cb30-2" tabindex="-1"></a><span class="fu">plot</span>(roc_model, </span>
+<span id="cb30-3"><a href="machine-learning-for-cancer-classification.html#cb30-3" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;ROC Curve - Random Forest&quot;</span>, </span>
+<span id="cb30-4"><a href="machine-learning-for-cancer-classification.html#cb30-4" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">print.auc =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <p><img src="2_Machine_Learning_project_files/figure-html/roc_analysis-1.png" alt="" width="672" /></p>
 </div>
 <div id="identifying-and-visualising-the-most-important-genes" class="section level2 hasAnchor" number="2.8">
 <h2><span class="header-section-number">2.8</span> Identifying and Visualising the Most Important Genes<a href="machine-learning-for-cancer-classification.html#identifying-and-visualising-the-most-important-genes" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We identify the ten most important genes based on Mean Decrease Gini, convert the Entrez Gene IDs into gene symbols and visualise the results.</p>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="machine-learning-for-cancer-classification.html#cb29-1" tabindex="-1"></a><span class="co"># Calculate gene importance</span></span>
-<span id="cb29-2"><a href="machine-learning-for-cancer-classification.html#cb29-2" tabindex="-1"></a>gene_importance <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">importance</span>(rf_model))</span>
-<span id="cb29-3"><a href="machine-learning-for-cancer-classification.html#cb29-3" tabindex="-1"></a></span>
-<span id="cb29-4"><a href="machine-learning-for-cancer-classification.html#cb29-4" tabindex="-1"></a><span class="co"># Select top 10 genes</span></span>
-<span id="cb29-5"><a href="machine-learning-for-cancer-classification.html#cb29-5" tabindex="-1"></a>top_genes <span class="ot">&lt;-</span> <span class="fu">head</span>(gene_importance[<span class="fu">order</span>(gene_importance<span class="sc">$</span>MeanDecreaseGini, </span>
-<span id="cb29-6"><a href="machine-learning-for-cancer-classification.html#cb29-6" tabindex="-1"></a>                                        <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ], <span class="dv">10</span>)</span>
-<span id="cb29-7"><a href="machine-learning-for-cancer-classification.html#cb29-7" tabindex="-1"></a></span>
-<span id="cb29-8"><a href="machine-learning-for-cancer-classification.html#cb29-8" tabindex="-1"></a><span class="co"># Convert Entrez IDs to gene symbols</span></span>
-<span id="cb29-9"><a href="machine-learning-for-cancer-classification.html#cb29-9" tabindex="-1"></a>top_genes<span class="sc">$</span>SYMBOL <span class="ot">&lt;-</span> <span class="fu">mapIds</span>(org.Hs.eg.db,</span>
-<span id="cb29-10"><a href="machine-learning-for-cancer-classification.html#cb29-10" tabindex="-1"></a>                           <span class="at">keys =</span> <span class="fu">rownames</span>(top_genes),</span>
-<span id="cb29-11"><a href="machine-learning-for-cancer-classification.html#cb29-11" tabindex="-1"></a>                           <span class="at">column =</span> <span class="st">&quot;SYMBOL&quot;</span>,</span>
-<span id="cb29-12"><a href="machine-learning-for-cancer-classification.html#cb29-12" tabindex="-1"></a>                           <span class="at">keytype =</span> <span class="st">&quot;ENTREZID&quot;</span>,</span>
-<span id="cb29-13"><a href="machine-learning-for-cancer-classification.html#cb29-13" tabindex="-1"></a>                           <span class="at">multiVals =</span> <span class="st">&quot;first&quot;</span>)</span>
-<span id="cb29-14"><a href="machine-learning-for-cancer-classification.html#cb29-14" tabindex="-1"></a></span>
-<span id="cb29-15"><a href="machine-learning-for-cancer-classification.html#cb29-15" tabindex="-1"></a><span class="co"># Plot top 10 most important genes</span></span>
-<span id="cb29-16"><a href="machine-learning-for-cancer-classification.html#cb29-16" tabindex="-1"></a><span class="fu">ggplot</span>(top_genes, <span class="fu">aes</span>(<span class="fu">reorder</span>(SYMBOL, MeanDecreaseGini), MeanDecreaseGini)) <span class="sc">+</span></span>
-<span id="cb29-17"><a href="machine-learning-for-cancer-classification.html#cb29-17" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb29-18"><a href="machine-learning-for-cancer-classification.html#cb29-18" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb29-19"><a href="machine-learning-for-cancer-classification.html#cb29-19" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Top 10 most important genes&quot;</span>,</span>
-<span id="cb29-20"><a href="machine-learning-for-cancer-classification.html#cb29-20" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Gene&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mean Decrease Gini&quot;</span>) <span class="sc">+</span></span>
-<span id="cb29-21"><a href="machine-learning-for-cancer-classification.html#cb29-21" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="machine-learning-for-cancer-classification.html#cb31-1" tabindex="-1"></a><span class="co"># Calculate gene importance</span></span>
+<span id="cb31-2"><a href="machine-learning-for-cancer-classification.html#cb31-2" tabindex="-1"></a>gene_importance <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">importance</span>(rf_model))</span>
+<span id="cb31-3"><a href="machine-learning-for-cancer-classification.html#cb31-3" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="machine-learning-for-cancer-classification.html#cb31-4" tabindex="-1"></a><span class="co"># Select top 10 genes</span></span>
+<span id="cb31-5"><a href="machine-learning-for-cancer-classification.html#cb31-5" tabindex="-1"></a>top_genes <span class="ot">&lt;-</span> <span class="fu">head</span>(gene_importance[<span class="fu">order</span>(gene_importance<span class="sc">$</span>MeanDecreaseGini, </span>
+<span id="cb31-6"><a href="machine-learning-for-cancer-classification.html#cb31-6" tabindex="-1"></a>                                        <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ], <span class="dv">10</span>)</span>
+<span id="cb31-7"><a href="machine-learning-for-cancer-classification.html#cb31-7" tabindex="-1"></a></span>
+<span id="cb31-8"><a href="machine-learning-for-cancer-classification.html#cb31-8" tabindex="-1"></a><span class="co"># Convert Entrez IDs to gene symbols</span></span>
+<span id="cb31-9"><a href="machine-learning-for-cancer-classification.html#cb31-9" tabindex="-1"></a>top_genes<span class="sc">$</span>SYMBOL <span class="ot">&lt;-</span> <span class="fu">mapIds</span>(org.Hs.eg.db,</span>
+<span id="cb31-10"><a href="machine-learning-for-cancer-classification.html#cb31-10" tabindex="-1"></a>                           <span class="at">keys =</span> <span class="fu">rownames</span>(top_genes),</span>
+<span id="cb31-11"><a href="machine-learning-for-cancer-classification.html#cb31-11" tabindex="-1"></a>                           <span class="at">column =</span> <span class="st">&quot;SYMBOL&quot;</span>,</span>
+<span id="cb31-12"><a href="machine-learning-for-cancer-classification.html#cb31-12" tabindex="-1"></a>                           <span class="at">keytype =</span> <span class="st">&quot;ENTREZID&quot;</span>,</span>
+<span id="cb31-13"><a href="machine-learning-for-cancer-classification.html#cb31-13" tabindex="-1"></a>                           <span class="at">multiVals =</span> <span class="st">&quot;first&quot;</span>)</span>
+<span id="cb31-14"><a href="machine-learning-for-cancer-classification.html#cb31-14" tabindex="-1"></a></span>
+<span id="cb31-15"><a href="machine-learning-for-cancer-classification.html#cb31-15" tabindex="-1"></a><span class="co"># Plot top 10 most important genes</span></span>
+<span id="cb31-16"><a href="machine-learning-for-cancer-classification.html#cb31-16" tabindex="-1"></a><span class="fu">ggplot</span>(top_genes, <span class="fu">aes</span>(<span class="fu">reorder</span>(SYMBOL, MeanDecreaseGini), MeanDecreaseGini)) <span class="sc">+</span></span>
+<span id="cb31-17"><a href="machine-learning-for-cancer-classification.html#cb31-17" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb31-18"><a href="machine-learning-for-cancer-classification.html#cb31-18" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb31-19"><a href="machine-learning-for-cancer-classification.html#cb31-19" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Top 10 most important genes&quot;</span>,</span>
+<span id="cb31-20"><a href="machine-learning-for-cancer-classification.html#cb31-20" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Gene&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Mean Decrease Gini&quot;</span>) <span class="sc">+</span></span>
+<span id="cb31-21"><a href="machine-learning-for-cancer-classification.html#cb31-21" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
 <p><img src="2_Machine_Learning_project_files/figure-html/gene_importance-1.png" alt="" width="672" /></p>
 <hr />
 </div>
 <div id="discussion" class="section level2 hasAnchor" number="2.9">
 <h2><span class="header-section-number">2.9</span> Discussion<a href="machine-learning-for-cancer-classification.html#discussion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>This study investigated whether a Random Forest model could distinguish between COVID-19 patients and healthy controls based on gene expression profiles from bulk RNA-seq data. The model achieved an accuracy of 93.75% and an AUC of 0.9792. This indicates that the model was able to distinguish pretty well between the two groups within this dataset.</p>
-<p>The sensitivity was 100%, meaning that all COVID-19 patients in the test set were correctly classified. The specificity was 75%: three out of four healthy controls were correctly classified. One healthy control was incorrectly predicted as a COVID-19 patient.</p>
-<p>However, the results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and 4 healthy controls. As a result, one incorrectly classified sample can have a relatively large impact on the performance metrics. Furthermore, the model was evaluated on samples from the same dataset used for training. External validation using an independent dataset is therefore necessary to determine whether the model also performs well on other patient groups.</p>
-<p>In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure indicates which genes were important for the predictions made by the Random Forest model. However, this does not automatically mean that these genes are specific biomarkers for COVID-19. Further research is needed to investigate their biological relevance.</p>
+<p>This study investigated whether a Random Forest model can distinguish COVID-19 patients from healthy controls based on gene expression profiles derived from bulk RNA-seq data. The GEO dataset GSE152641 was used for this purpose. The data were divided into a training set (80%) and a test set (20%). The AUC of 0.9792 had a 95% confidence interval ranging from 0.9214 to 1.0000 (DeLong method). This indicates that the model has strong discriminatory ability. However, the relatively wide confidence interval indicates that there is still some uncertainty regarding the exact AUC. This is partly due to the limited size of the test set.</p>
+<p>The model achieved an accuracy of 93.75% and an AUC of 0.9792 on the test set. This indicates good discriminatory ability between COVID-19 patients and healthy controls within this dataset. Sensitivity was 100%, meaning that all COVID-19 patients in the test set were correctly classified. Specificity was 75%, with three out of four healthy controls correctly classified. One healthy control was incorrectly predicted to be a COVID-19 patient. The balanced accuracy was 87.5%.</p>
+<p>Although the accuracy was high, it was not statistically significantly higher than the No Information Rate of 75% (p = 0.06348). This means that, based on this test set, there is insufficient statistical evidence to conclude that the accuracy is higher than that of a model that always predicts the most common class.</p>
+<p>The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a test set from the same dataset as the training data. Therefore, no independent external validation was performed.</p>
+<p>During preprocessing, genes were selected based on the training set. TMM normalization was subsequently performed on all samples, without using the group labels. Consequently, the normalization was not fully independent of the test set. This is a limitation when interpreting the model’s performance.</p>
+<p>In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure indicates which genes were important for the predictions made by the Random Forest model. However, this does not automatically mean that these genes are specific biomarkers for COVID-19. Further research is needed to determine their biological relevance.</p>
 </div>
 <div id="conclusion" class="section level2 hasAnchor" number="2.10">
 <h2><span class="header-section-number">2.10</span> Conclusion<a href="machine-learning-for-cancer-classification.html#conclusion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The Random Forest model was able to distinguish between COVID-19 patients and healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75% and an AUC of 0.9792, indicating strong classification performance within the dataset used.</p>
-<p>These results demonstrate that Random Forest can be a promising method for classifying COVID-19 based on gene expression profiles. However, due to the small test set and the lack of external validation, it cannot yet be concluded that the model can be reliably applied to new, independent patient groups.</p>
+<p>The Random Forest model was able to distinguish COVID-19 patients from healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75%, a sensitivity of 100%, a specificity of 75%, and an AUC of 0.9792.</p>
+<p>These results indicate good classification performance within the dataset used. However, due to the limited size of the test set, the uncertainty surrounding specificity, and the absence of external validation, it cannot yet be concluded that the model can be reliably applied to new, independent patient groups. This study therefore demonstrates that Random Forest may be a promising method for classifying COVID-19 based on gene expression profiles.</p>
 
 </div>
 </div>

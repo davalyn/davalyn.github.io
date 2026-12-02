@@ -295,14 +295,23 @@ probabilities <- predict(rf_model, x_test,
 
 # Calculate ROC curve
 roc_model <- roc(y_test, probabilities,
-                 levels = c("Healthy control", "COVID19"))
+                 levels = c("Healthy control", "COVID19"),
+                 direction = "<")
 
-# Calculate AUC
+# Calculate AUC and confidence interval
 auc(roc_model)
 ```
 
 ```
 ## Area under the curve: 0.9792
+```
+
+``` r
+ci.auc(roc_model, method = "delong")
+```
+
+```
+## 95% CI: 0.9214-1 (DeLong)
 ```
 
 ``` r
@@ -349,16 +358,20 @@ ggplot(top_genes, aes(reorder(SYMBOL, MeanDecreaseGini), MeanDecreaseGini)) +
 
 ## Discussion
 
-This study investigated whether a Random Forest model could distinguish between COVID-19 patients and healthy controls based on gene expression profiles from bulk RNA-seq data. The model achieved an accuracy of 93.75% and an AUC of 0.9792. This indicates that the model was able to distinguish pretty well between the two groups within this dataset.
+This study investigated whether a Random Forest model can distinguish COVID-19 patients from healthy controls based on gene expression profiles derived from bulk RNA-seq data. The GEO dataset GSE152641 was used for this purpose. The data were divided into a training set (80%) and a test set (20%). The AUC of 0.9792 had a 95% confidence interval ranging from 0.9214 to 1.0000 (DeLong method). This indicates that the model has strong discriminatory ability. However, the relatively wide confidence interval indicates that there is still some uncertainty regarding the exact AUC. This is partly due to the limited size of the test set.
 
-The sensitivity was 100%, meaning that all COVID-19 patients in the test set were correctly classified. The specificity was 75%: three out of four healthy controls were correctly classified. One healthy control was incorrectly predicted as a COVID-19 patient.
+The model achieved an accuracy of 93.75% and an AUC of 0.9792 on the test set. This indicates good discriminatory ability between COVID-19 patients and healthy controls within this dataset. Sensitivity was 100%, meaning that all COVID-19 patients in the test set were correctly classified. Specificity was 75%, with three out of four healthy controls correctly classified. One healthy control was incorrectly predicted to be a COVID-19 patient. The balanced accuracy was 87.5%.
 
-However, the results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and 4 healthy controls. As a result, one incorrectly classified sample can have a relatively large impact on the performance metrics. Furthermore, the model was evaluated on samples from the same dataset used for training. External validation using an independent dataset is therefore necessary to determine whether the model also performs well on other patient groups.
+Although the accuracy was high, it was not statistically significantly higher than the No Information Rate of 75% (p = 0.06348). This means that, based on this test set, there is insufficient statistical evidence to conclude that the accuracy is higher than that of a model that always predicts the most common class.
 
-In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure indicates which genes were important for the predictions made by the Random Forest model. However, this does not automatically mean that these genes are specific biomarkers for COVID-19. Further research is needed to investigate their biological relevance.
+The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a test set from the same dataset as the training data. Therefore, no independent external validation was performed.
+
+During preprocessing, genes were selected based on the training set. TMM normalization was subsequently performed on all samples, without using the group labels. Consequently, the normalization was not fully independent of the test set. This is a limitation when interpreting the model's performance.
+
+In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure indicates which genes were important for the predictions made by the Random Forest model. However, this does not automatically mean that these genes are specific biomarkers for COVID-19. Further research is needed to determine their biological relevance.
 
 ## Conclusion
 
-The Random Forest model was able to distinguish between COVID-19 patients and healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75% and an AUC of 0.9792, indicating strong classification performance within the dataset used.
+The Random Forest model was able to distinguish COVID-19 patients from healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75%, a sensitivity of 100%, a specificity of 75%, and an AUC of 0.9792.
 
-These results demonstrate that Random Forest can be a promising method for classifying COVID-19 based on gene expression profiles. However, due to the small test set and the lack of external validation, it cannot yet be concluded that the model can be reliably applied to new, independent patient groups.
+These results indicate good classification performance within the dataset used. However, due to the limited size of the test set, the uncertainty surrounding specificity, and the absence of external validation, it cannot yet be concluded that the model can be reliably applied to new, independent patient groups. This study therefore demonstrates that Random Forest may be a promising method for classifying COVID-19 based on gene expression profiles.
