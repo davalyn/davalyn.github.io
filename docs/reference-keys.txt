@@ -65,6 +65,5 @@ testing
 vignette
 publishing-on-github
 reflection
-parameterized-rmarkdown
 references
-introduction-1
+parameterized-rmarkdown

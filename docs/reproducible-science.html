@@ -227,7 +227,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.7" data-path="r-package.html"><a href="r-package.html#publishing-on-github"><i class="fa fa-check"></i><b>6.7</b> Publishing on GitHub</a></li>
 <li class="chapter" data-level="6.8" data-path="r-package.html"><a href="r-package.html#reflection"><i class="fa fa-check"></i><b>6.8</b> Reflection</a></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>7</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a>
+<ul>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>8</b> Parameterized RMarkdown</a></li>
 </ul>
 
       </nav>
@@ -253,12 +257,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="data-import" class="section level3 hasAnchor" number="4.1.1">
 <h3><span class="header-section-number">4.1.1</span> Data import<a href="reproducible-science.html#data-import" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>First, I import the dataset using the <code>readxl</code> package.</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="reproducible-science.html#cb30-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;data/CE.LIQ.FLOW.062_Tidydata.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;expParameters&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="reproducible-science.html#cb32-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;data/CE.LIQ.FLOW.062_Tidydata.xlsx&quot;</span>, <span class="at">sheet =</span> <span class="st">&quot;expParameters&quot;</span>)</span></code></pre></div>
 </div>
 <div id="data-inspection" class="section level3 hasAnchor" number="4.1.2">
 <h3><span class="header-section-number">4.1.2</span> Data inspection<a href="reproducible-science.html#data-inspection" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>I inspect the first rows and the structure of the dataset to check whether the data has been imported correctly and whether the variables have the correct data types.</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="reproducible-science.html#cb31-1" tabindex="-1"></a><span class="fu">head</span>(data)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="reproducible-science.html#cb33-1" tabindex="-1"></a><span class="fu">head</span>(data)</span></code></pre></div>
 <pre><code>## # A tibble: 6 × 34
 ##   plateRow plateColumn vialNr dropCode expType    expReplicate expName        
 ##   &lt;lgl&gt;    &lt;lgl&gt;        &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;             &lt;dbl&gt; &lt;chr&gt;          
@@ -279,38 +283,38 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="scatterplot-of-the-raw-data" class="section level3 hasAnchor" number="4.1.3">
 <h3><span class="header-section-number">4.1.3</span> Scatterplot of the raw data<a href="reproducible-science.html#scatterplot-of-the-raw-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>I create a scatterplot to visualise the relationship between chemical concentration and the number of offspring. Different colours represent the chemicals, while different shapes represent the experimental conditions.</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="reproducible-science.html#cb33-1" tabindex="-1"></a>data<span class="sc">$</span>compConcentration <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(data<span class="sc">$</span>compConcentration)</span>
-<span id="cb33-2"><a href="reproducible-science.html#cb33-2" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="reproducible-science.html#cb33-3" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(</span>
-<span id="cb33-4"><a href="reproducible-science.html#cb33-4" tabindex="-1"></a>  <span class="at">x =</span> compConcentration, <span class="at">y =</span> RawData,</span>
-<span id="cb33-5"><a href="reproducible-science.html#cb33-5" tabindex="-1"></a>  <span class="at">colour =</span> compName, <span class="at">shape =</span> expType)) <span class="sc">+</span></span>
-<span id="cb33-6"><a href="reproducible-science.html#cb33-6" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="fl">0.5</span>), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb33-7"><a href="reproducible-science.html#cb33-7" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb33-8"><a href="reproducible-science.html#cb33-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Concentration (log10)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;RawData&quot;</span>,</span>
-<span id="cb33-9"><a href="reproducible-science.html#cb33-9" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Chemical&quot;</span>, <span class="at">shape =</span> <span class="st">&quot;Experiment type&quot;</span>) <span class="sc">+</span></span>
-<span id="cb33-10"><a href="reproducible-science.html#cb33-10" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="reproducible-science.html#cb35-1" tabindex="-1"></a>data<span class="sc">$</span>compConcentration <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(data<span class="sc">$</span>compConcentration)</span>
+<span id="cb35-2"><a href="reproducible-science.html#cb35-2" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="reproducible-science.html#cb35-3" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(</span>
+<span id="cb35-4"><a href="reproducible-science.html#cb35-4" tabindex="-1"></a>  <span class="at">x =</span> compConcentration, <span class="at">y =</span> RawData,</span>
+<span id="cb35-5"><a href="reproducible-science.html#cb35-5" tabindex="-1"></a>  <span class="at">colour =</span> compName, <span class="at">shape =</span> expType)) <span class="sc">+</span></span>
+<span id="cb35-6"><a href="reproducible-science.html#cb35-6" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="fl">0.5</span>), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb35-7"><a href="reproducible-science.html#cb35-7" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb35-8"><a href="reproducible-science.html#cb35-8" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Concentration (log10)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;RawData&quot;</span>,</span>
+<span id="cb35-9"><a href="reproducible-science.html#cb35-9" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Chemical&quot;</span>, <span class="at">shape =</span> <span class="st">&quot;Experiment type&quot;</span>) <span class="sc">+</span></span>
+<span id="cb35-10"><a href="reproducible-science.html#cb35-10" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
 <p><img src="4_Reproducible_science_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" /></p>
 </div>
 <div id="data-normalisation" class="section level3 hasAnchor" number="4.1.4">
 <h3><span class="header-section-number">4.1.4</span> Data normalisation<a href="reproducible-science.html#data-normalisation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>I normalise the data using the mean of the negative control. This makes the mean value of the negative control equal to 1, expressing all other measurements as a fraction of this value.</p>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="reproducible-science.html#cb34-1" tabindex="-1"></a>negative_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(data<span class="sc">$</span>RawData[data<span class="sc">$</span>expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb34-2"><a href="reproducible-science.html#cb34-2" tabindex="-1"></a></span>
-<span id="cb34-3"><a href="reproducible-science.html#cb34-3" tabindex="-1"></a>data<span class="sc">$</span>normalised <span class="ot">&lt;-</span> data<span class="sc">$</span>RawData <span class="sc">/</span> negative_mean</span>
-<span id="cb34-4"><a href="reproducible-science.html#cb34-4" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="reproducible-science.html#cb34-5" tabindex="-1"></a><span class="fu">mean</span>(data<span class="sc">$</span>normalised[data<span class="sc">$</span>expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="reproducible-science.html#cb36-1" tabindex="-1"></a>negative_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(data<span class="sc">$</span>RawData[data<span class="sc">$</span>expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb36-2"><a href="reproducible-science.html#cb36-2" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="reproducible-science.html#cb36-3" tabindex="-1"></a>data<span class="sc">$</span>normalised <span class="ot">&lt;-</span> data<span class="sc">$</span>RawData <span class="sc">/</span> negative_mean</span>
+<span id="cb36-4"><a href="reproducible-science.html#cb36-4" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="reproducible-science.html#cb36-5" tabindex="-1"></a><span class="fu">mean</span>(data<span class="sc">$</span>normalised[data<span class="sc">$</span>expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## [1] 1</code></pre>
 </div>
 <div id="scatterplot-of-the-normalised-data" class="section level3 hasAnchor" number="4.1.5">
 <h3><span class="header-section-number">4.1.5</span> Scatterplot of the normalised data<a href="reproducible-science.html#scatterplot-of-the-normalised-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>I create a second scatterplot to visualise the normalised measurements.</p>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="reproducible-science.html#cb36-1" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> compConcentration, <span class="at">y =</span> normalised,</span>
-<span id="cb36-2"><a href="reproducible-science.html#cb36-2" tabindex="-1"></a>                 <span class="at">colour =</span> compName, <span class="at">shape =</span> expType)) <span class="sc">+</span></span>
-<span id="cb36-3"><a href="reproducible-science.html#cb36-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="fl">0.01</span>), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb36-4"><a href="reproducible-science.html#cb36-4" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb36-5"><a href="reproducible-science.html#cb36-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Concentration (log10)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Normalised RawData&quot;</span>,</span>
-<span id="cb36-6"><a href="reproducible-science.html#cb36-6" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Chemical&quot;</span>, <span class="at">shape =</span> <span class="st">&quot;Experiment type&quot;</span>) <span class="sc">+</span></span>
-<span id="cb36-7"><a href="reproducible-science.html#cb36-7" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="reproducible-science.html#cb38-1" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(<span class="at">x =</span> compConcentration, <span class="at">y =</span> normalised,</span>
+<span id="cb38-2"><a href="reproducible-science.html#cb38-2" tabindex="-1"></a>                 <span class="at">colour =</span> compName, <span class="at">shape =</span> expType)) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="reproducible-science.html#cb38-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="fl">0.01</span>), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb38-4"><a href="reproducible-science.html#cb38-4" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb38-5"><a href="reproducible-science.html#cb38-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Concentration (log10)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Normalised RawData&quot;</span>,</span>
+<span id="cb38-6"><a href="reproducible-science.html#cb38-6" tabindex="-1"></a>       <span class="at">colour =</span> <span class="st">&quot;Chemical&quot;</span>, <span class="at">shape =</span> <span class="st">&quot;Experiment type&quot;</span>) <span class="sc">+</span></span>
+<span id="cb38-7"><a href="reproducible-science.html#cb38-7" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
 <p><img src="4_Reproducible_science_files/figure-html/unnamed-chunk-5-1.png" alt="" width="672" /></p>
 </div>
 <div id="explanation-of-the-analysis" class="section level3 hasAnchor" number="4.1.6">

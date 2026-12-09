@@ -1,3 +1,1 @@
 # Parameterized RMarkdown
-
-# References {-}

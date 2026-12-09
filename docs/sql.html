@@ -227,7 +227,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.7" data-path="r-package.html"><a href="r-package.html#publishing-on-github"><i class="fa fa-check"></i><b>6.7</b> Publishing on GitHub</a></li>
 <li class="chapter" data-level="6.8" data-path="r-package.html"><a href="r-package.html#reflection"><i class="fa fa-check"></i><b>6.8</b> Reflection</a></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>7</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a>
+<ul>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>8</b> Parameterized RMarkdown</a></li>
 </ul>
 
       </nav>
@@ -250,36 +254,36 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="loading-the-datasets" class="section level2 hasAnchor" number="5.1">
 <h2><span class="header-section-number">5.1</span> Loading the datasets<a href="sql.html#loading-the-datasets" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We load the dengue and flu datasets from local CSV files. The Gapminder dataset is loaded from the dslabs package.</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="sql.html#cb37-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb37-2"><a href="sql.html#cb37-2" tabindex="-1"></a><span class="fu">library</span>(dslabs)</span>
-<span id="cb37-3"><a href="sql.html#cb37-3" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="sql.html#cb37-4" tabindex="-1"></a>dengue <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/dengue_data.csv&quot;</span>, <span class="at">skip =</span> <span class="dv">11</span>)</span>
-<span id="cb37-5"><a href="sql.html#cb37-5" tabindex="-1"></a>flu <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/flu_data.csv&quot;</span>, <span class="at">skip =</span> <span class="dv">11</span>)</span>
-<span id="cb37-6"><a href="sql.html#cb37-6" tabindex="-1"></a>gapminder_data <span class="ot">&lt;-</span> gapminder</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="sql.html#cb39-1" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb39-2"><a href="sql.html#cb39-2" tabindex="-1"></a><span class="fu">library</span>(dslabs)</span>
+<span id="cb39-3"><a href="sql.html#cb39-3" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="sql.html#cb39-4" tabindex="-1"></a>dengue <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/dengue_data.csv&quot;</span>, <span class="at">skip =</span> <span class="dv">11</span>)</span>
+<span id="cb39-5"><a href="sql.html#cb39-5" tabindex="-1"></a>flu <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/flu_data.csv&quot;</span>, <span class="at">skip =</span> <span class="dv">11</span>)</span>
+<span id="cb39-6"><a href="sql.html#cb39-6" tabindex="-1"></a>gapminder_data <span class="ot">&lt;-</span> gapminder</span></code></pre></div>
 </div>
 <div id="checking-and-making-the-datasets-tidy" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Checking and making the datasets tidy<a href="sql.html#checking-and-making-the-datasets-tidy" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The dengue and flu datasets are initially stored in wide format, with each country represented by a separate column. We transform these datasets into long format using <code>pivot_longer()</code>.</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="sql.html#cb38-1" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue <span class="sc">%&gt;%</span></span>
-<span id="cb38-2"><a href="sql.html#cb38-2" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Date, <span class="at">names_to =</span> <span class="st">&quot;country&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;dengue&quot;</span>)</span>
-<span id="cb38-3"><a href="sql.html#cb38-3" tabindex="-1"></a></span>
-<span id="cb38-4"><a href="sql.html#cb38-4" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu <span class="sc">%&gt;%</span></span>
-<span id="cb38-5"><a href="sql.html#cb38-5" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Date,<span class="at">names_to =</span> <span class="st">&quot;country&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;flu&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="sql.html#cb40-1" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a href="sql.html#cb40-2" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Date, <span class="at">names_to =</span> <span class="st">&quot;country&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;dengue&quot;</span>)</span>
+<span id="cb40-3"><a href="sql.html#cb40-3" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="sql.html#cb40-4" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu <span class="sc">%&gt;%</span></span>
+<span id="cb40-5"><a href="sql.html#cb40-5" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Date,<span class="at">names_to =</span> <span class="st">&quot;country&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;flu&quot;</span>)</span></code></pre></div>
 <p>The Gapminder dataset is already in tidy format.</p>
 </div>
 <div id="standardizing-country-and-date-variables" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> Standardizing country and date variables<a href="sql.html#standardizing-country-and-date-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The dengue and flu datasets contain weekly dates, while Gapminder contains yearly data. We standardize the country and year variables to make the datasets compatible for joining.</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="sql.html#cb39-1" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb39-2"><a href="sql.html#cb39-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country), </span>
-<span id="cb39-3"><a href="sql.html#cb39-3" tabindex="-1"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)))</span>
-<span id="cb39-4"><a href="sql.html#cb39-4" tabindex="-1"></a></span>
-<span id="cb39-5"><a href="sql.html#cb39-5" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb39-6"><a href="sql.html#cb39-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country), </span>
-<span id="cb39-7"><a href="sql.html#cb39-7" tabindex="-1"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)))</span>
-<span id="cb39-8"><a href="sql.html#cb39-8" tabindex="-1"></a></span>
-<span id="cb39-9"><a href="sql.html#cb39-9" tabindex="-1"></a>gapminder_tidy <span class="ot">&lt;-</span> gapminder_data <span class="sc">%&gt;%</span></span>
-<span id="cb39-10"><a href="sql.html#cb39-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country))</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="sql.html#cb41-1" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb41-2"><a href="sql.html#cb41-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country), </span>
+<span id="cb41-3"><a href="sql.html#cb41-3" tabindex="-1"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)))</span>
+<span id="cb41-4"><a href="sql.html#cb41-4" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="sql.html#cb41-5" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb41-6"><a href="sql.html#cb41-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country), </span>
+<span id="cb41-7"><a href="sql.html#cb41-7" tabindex="-1"></a>         <span class="at">year =</span> <span class="fu">as.integer</span>(<span class="fu">substr</span>(Date, <span class="dv">1</span>, <span class="dv">4</span>)))</span>
+<span id="cb41-8"><a href="sql.html#cb41-8" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="sql.html#cb41-9" tabindex="-1"></a>gapminder_tidy <span class="ot">&lt;-</span> gapminder_data <span class="sc">%&gt;%</span></span>
+<span id="cb41-10"><a href="sql.html#cb41-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">country =</span> <span class="fu">as.character</span>(country))</span></code></pre></div>
 <p>The datasets now have matching data types for <code>country</code> and <code>year</code>.</p>
 </div>
 <div id="checking-country-names" class="section level2 hasAnchor" number="5.4">
@@ -289,69 +293,69 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="preparing-the-datasets-for-joining" class="section level2 hasAnchor" number="5.5">
 <h2><span class="header-section-number">5.5</span> Preparing the datasets for joining<a href="sql.html#preparing-the-datasets-for-joining" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Only countries present in all three datasets are selected. The weekly dengue and flu data are summarized into yearly averages to match the yearly Gapminder data.</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="sql.html#cb40-1" tabindex="-1"></a><span class="co"># Select countries present in all three datasets</span></span>
-<span id="cb40-2"><a href="sql.html#cb40-2" tabindex="-1"></a>common_countries <span class="ot">&lt;-</span> <span class="fu">unique</span>(dengue_tidy<span class="sc">$</span>country[</span>
-<span id="cb40-3"><a href="sql.html#cb40-3" tabindex="-1"></a>  dengue_tidy<span class="sc">$</span>country <span class="sc">%in%</span> flu_tidy<span class="sc">$</span>country <span class="sc">&amp;</span></span>
-<span id="cb40-4"><a href="sql.html#cb40-4" tabindex="-1"></a>  dengue_tidy<span class="sc">$</span>country <span class="sc">%in%</span> gapminder_tidy<span class="sc">$</span>country])</span>
-<span id="cb40-5"><a href="sql.html#cb40-5" tabindex="-1"></a></span>
-<span id="cb40-6"><a href="sql.html#cb40-6" tabindex="-1"></a><span class="co"># Filter all datasets</span></span>
-<span id="cb40-7"><a href="sql.html#cb40-7" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb40-8"><a href="sql.html#cb40-8" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
-<span id="cb40-9"><a href="sql.html#cb40-9" tabindex="-1"></a></span>
-<span id="cb40-10"><a href="sql.html#cb40-10" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb40-11"><a href="sql.html#cb40-11" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
-<span id="cb40-12"><a href="sql.html#cb40-12" tabindex="-1"></a></span>
-<span id="cb40-13"><a href="sql.html#cb40-13" tabindex="-1"></a>gapminder_tidy <span class="ot">&lt;-</span> gapminder_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb40-14"><a href="sql.html#cb40-14" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
-<span id="cb40-15"><a href="sql.html#cb40-15" tabindex="-1"></a></span>
-<span id="cb40-16"><a href="sql.html#cb40-16" tabindex="-1"></a><span class="co"># Calculate yearly averages</span></span>
-<span id="cb40-17"><a href="sql.html#cb40-17" tabindex="-1"></a>dengue_yearly <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb40-18"><a href="sql.html#cb40-18" tabindex="-1"></a>  <span class="fu">group_by</span>(country, year) <span class="sc">%&gt;%</span></span>
-<span id="cb40-19"><a href="sql.html#cb40-19" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">dengue =</span> <span class="fu">mean</span>(dengue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
-<span id="cb40-20"><a href="sql.html#cb40-20" tabindex="-1"></a></span>
-<span id="cb40-21"><a href="sql.html#cb40-21" tabindex="-1"></a>flu_yearly <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
-<span id="cb40-22"><a href="sql.html#cb40-22" tabindex="-1"></a>  <span class="fu">group_by</span>(country, year) <span class="sc">%&gt;%</span></span>
-<span id="cb40-23"><a href="sql.html#cb40-23" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">flu =</span> <span class="fu">mean</span>(flu, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="sql.html#cb42-1" tabindex="-1"></a><span class="co"># Select countries present in all three datasets</span></span>
+<span id="cb42-2"><a href="sql.html#cb42-2" tabindex="-1"></a>common_countries <span class="ot">&lt;-</span> <span class="fu">unique</span>(dengue_tidy<span class="sc">$</span>country[</span>
+<span id="cb42-3"><a href="sql.html#cb42-3" tabindex="-1"></a>  dengue_tidy<span class="sc">$</span>country <span class="sc">%in%</span> flu_tidy<span class="sc">$</span>country <span class="sc">&amp;</span></span>
+<span id="cb42-4"><a href="sql.html#cb42-4" tabindex="-1"></a>  dengue_tidy<span class="sc">$</span>country <span class="sc">%in%</span> gapminder_tidy<span class="sc">$</span>country])</span>
+<span id="cb42-5"><a href="sql.html#cb42-5" tabindex="-1"></a></span>
+<span id="cb42-6"><a href="sql.html#cb42-6" tabindex="-1"></a><span class="co"># Filter all datasets</span></span>
+<span id="cb42-7"><a href="sql.html#cb42-7" tabindex="-1"></a>dengue_tidy <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb42-8"><a href="sql.html#cb42-8" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
+<span id="cb42-9"><a href="sql.html#cb42-9" tabindex="-1"></a></span>
+<span id="cb42-10"><a href="sql.html#cb42-10" tabindex="-1"></a>flu_tidy <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb42-11"><a href="sql.html#cb42-11" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
+<span id="cb42-12"><a href="sql.html#cb42-12" tabindex="-1"></a></span>
+<span id="cb42-13"><a href="sql.html#cb42-13" tabindex="-1"></a>gapminder_tidy <span class="ot">&lt;-</span> gapminder_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb42-14"><a href="sql.html#cb42-14" tabindex="-1"></a>  <span class="fu">filter</span>(country <span class="sc">%in%</span> common_countries)</span>
+<span id="cb42-15"><a href="sql.html#cb42-15" tabindex="-1"></a></span>
+<span id="cb42-16"><a href="sql.html#cb42-16" tabindex="-1"></a><span class="co"># Calculate yearly averages</span></span>
+<span id="cb42-17"><a href="sql.html#cb42-17" tabindex="-1"></a>dengue_yearly <span class="ot">&lt;-</span> dengue_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb42-18"><a href="sql.html#cb42-18" tabindex="-1"></a>  <span class="fu">group_by</span>(country, year) <span class="sc">%&gt;%</span></span>
+<span id="cb42-19"><a href="sql.html#cb42-19" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">dengue =</span> <span class="fu">mean</span>(dengue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
+<span id="cb42-20"><a href="sql.html#cb42-20" tabindex="-1"></a></span>
+<span id="cb42-21"><a href="sql.html#cb42-21" tabindex="-1"></a>flu_yearly <span class="ot">&lt;-</span> flu_tidy <span class="sc">%&gt;%</span></span>
+<span id="cb42-22"><a href="sql.html#cb42-22" tabindex="-1"></a>  <span class="fu">group_by</span>(country, year) <span class="sc">%&gt;%</span></span>
+<span id="cb42-23"><a href="sql.html#cb42-23" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">flu =</span> <span class="fu">mean</span>(flu, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span></code></pre></div>
 <p>The dengue and flu datasets now contain yearly averages for each country. This allows them to be joined with Gapminder using <code>country</code> and <code>year</code>.</p>
 </div>
 <div id="saving-the-datasets" class="section level2 hasAnchor" number="5.6">
 <h2><span class="header-section-number">5.6</span> Saving the datasets<a href="sql.html#saving-the-datasets" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The three prepared datasets are saved as CSV files so they can be imported into PostgreSQL.</p>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="sql.html#cb41-1" tabindex="-1"></a><span class="fu">write_csv</span>(dengue_yearly, <span class="st">&quot;data/dengue_yearly.csv&quot;</span>)</span>
-<span id="cb41-2"><a href="sql.html#cb41-2" tabindex="-1"></a><span class="fu">write_csv</span>(flu_yearly, <span class="st">&quot;data/flu_yearly.csv&quot;</span>)</span>
-<span id="cb41-3"><a href="sql.html#cb41-3" tabindex="-1"></a><span class="fu">write_csv</span>(gapminder_tidy, <span class="st">&quot;data/gapminder.csv&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="sql.html#cb43-1" tabindex="-1"></a><span class="fu">write_csv</span>(dengue_yearly, <span class="st">&quot;data/dengue_yearly.csv&quot;</span>)</span>
+<span id="cb43-2"><a href="sql.html#cb43-2" tabindex="-1"></a><span class="fu">write_csv</span>(flu_yearly, <span class="st">&quot;data/flu_yearly.csv&quot;</span>)</span>
+<span id="cb43-3"><a href="sql.html#cb43-3" tabindex="-1"></a><span class="fu">write_csv</span>(gapminder_tidy, <span class="st">&quot;data/gapminder.csv&quot;</span>)</span></code></pre></div>
 </div>
 <div id="importing-and-joining-the-datasets-using-sql" class="section level2 hasAnchor" number="5.7">
 <h2><span class="header-section-number">5.7</span> Importing and joining the datasets using SQL<a href="sql.html#importing-and-joining-the-datasets-using-sql" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The three CSV files were imported into the PostgreSQL database <code>workflowsdb</code> using DBeaver. Each dataset was stored in a separate table: <code>dengue_yearly</code>, <code>flu_yearly</code> and <code>gapminder</code>.</p>
 <p>We used SQL queries to inspect the tables and combine the datasets using <code>INNER JOIN</code>, matching records based on the shared <code>country</code> and <code>year</code> variables.</p>
-<div class="sourceCode" id="cb42"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb42-1"><a href="sql.html#cb42-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
-<span id="cb42-2"><a href="sql.html#cb42-2" tabindex="-1"></a><span class="kw">FROM</span> dengue_yearly <span class="kw">AS</span> dengue</span>
-<span id="cb42-3"><a href="sql.html#cb42-3" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> flu_yearly <span class="kw">AS</span> flu</span>
-<span id="cb42-4"><a href="sql.html#cb42-4" tabindex="-1"></a>    <span class="kw">ON</span> dengue.country <span class="op">=</span> flu.country</span>
-<span id="cb42-5"><a href="sql.html#cb42-5" tabindex="-1"></a>    <span class="kw">AND</span> dengue.<span class="dt">year</span> <span class="op">=</span> flu.<span class="dt">year</span></span>
-<span id="cb42-6"><a href="sql.html#cb42-6" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> gapminder <span class="kw">AS</span> gapminder</span>
-<span id="cb42-7"><a href="sql.html#cb42-7" tabindex="-1"></a>    <span class="kw">ON</span> dengue.country <span class="op">=</span> gapminder.country</span>
-<span id="cb42-8"><a href="sql.html#cb42-8" tabindex="-1"></a>    <span class="kw">AND</span> dengue.<span class="dt">year</span> <span class="op">=</span> gapminder.<span class="dt">year</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb44-1"><a href="sql.html#cb44-1" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb44-2"><a href="sql.html#cb44-2" tabindex="-1"></a><span class="kw">FROM</span> dengue_yearly <span class="kw">AS</span> dengue</span>
+<span id="cb44-3"><a href="sql.html#cb44-3" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> flu_yearly <span class="kw">AS</span> flu</span>
+<span id="cb44-4"><a href="sql.html#cb44-4" tabindex="-1"></a>    <span class="kw">ON</span> dengue.country <span class="op">=</span> flu.country</span>
+<span id="cb44-5"><a href="sql.html#cb44-5" tabindex="-1"></a>    <span class="kw">AND</span> dengue.<span class="dt">year</span> <span class="op">=</span> flu.<span class="dt">year</span></span>
+<span id="cb44-6"><a href="sql.html#cb44-6" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> gapminder <span class="kw">AS</span> gapminder</span>
+<span id="cb44-7"><a href="sql.html#cb44-7" tabindex="-1"></a>    <span class="kw">ON</span> dengue.country <span class="op">=</span> gapminder.country</span>
+<span id="cb44-8"><a href="sql.html#cb44-8" tabindex="-1"></a>    <span class="kw">AND</span> dengue.<span class="dt">year</span> <span class="op">=</span> gapminder.<span class="dt">year</span>;</span></code></pre></div>
 </div>
 <div id="visualizing-the-joined-data" class="section level2 hasAnchor" number="5.8">
 <h2><span class="header-section-number">5.8</span> Visualizing the joined data<a href="sql.html#visualizing-the-joined-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We load the joined dataset exported from PostgreSQL as a CSV file and visualize the yearly dengue and flu data for the four countries. Two separate line graphs are created to show how dengue and flu values change over time.</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="sql.html#cb43-1" tabindex="-1"></a>joined_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/joined_data.csv&quot;</span>)</span>
-<span id="cb43-2"><a href="sql.html#cb43-2" tabindex="-1"></a></span>
-<span id="cb43-3"><a href="sql.html#cb43-3" tabindex="-1"></a><span class="co"># Dengue</span></span>
-<span id="cb43-4"><a href="sql.html#cb43-4" tabindex="-1"></a><span class="fu">ggplot</span>(joined_data, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> dengue, <span class="at">color =</span> country)) <span class="sc">+</span></span>
-<span id="cb43-5"><a href="sql.html#cb43-5" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb43-6"><a href="sql.html#cb43-6" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb43-7"><a href="sql.html#cb43-7" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Dengue over time&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average dengue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb43-8"><a href="sql.html#cb43-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="sql.html#cb45-1" tabindex="-1"></a>joined_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/joined_data.csv&quot;</span>)</span>
+<span id="cb45-2"><a href="sql.html#cb45-2" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="sql.html#cb45-3" tabindex="-1"></a><span class="co"># Dengue</span></span>
+<span id="cb45-4"><a href="sql.html#cb45-4" tabindex="-1"></a><span class="fu">ggplot</span>(joined_data, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> dengue, <span class="at">color =</span> country)) <span class="sc">+</span></span>
+<span id="cb45-5"><a href="sql.html#cb45-5" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb45-6"><a href="sql.html#cb45-6" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb45-7"><a href="sql.html#cb45-7" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Dengue over time&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average dengue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb45-8"><a href="sql.html#cb45-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
 <p><img src="5_SQL_files/figure-html/visualize_dat-1.png" alt="" width="672" /></p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="sql.html#cb44-1" tabindex="-1"></a><span class="co"># Flu</span></span>
-<span id="cb44-2"><a href="sql.html#cb44-2" tabindex="-1"></a><span class="fu">ggplot</span>(joined_data, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> flu, <span class="at">color =</span> country)) <span class="sc">+</span></span>
-<span id="cb44-3"><a href="sql.html#cb44-3" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb44-4"><a href="sql.html#cb44-4" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb44-5"><a href="sql.html#cb44-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Flu over time&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average flu&quot;</span>) <span class="sc">+</span></span>
-<span id="cb44-6"><a href="sql.html#cb44-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="sql.html#cb46-1" tabindex="-1"></a><span class="co"># Flu</span></span>
+<span id="cb46-2"><a href="sql.html#cb46-2" tabindex="-1"></a><span class="fu">ggplot</span>(joined_data, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> flu, <span class="at">color =</span> country)) <span class="sc">+</span></span>
+<span id="cb46-3"><a href="sql.html#cb46-3" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb46-4"><a href="sql.html#cb46-4" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb46-5"><a href="sql.html#cb46-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Flu over time&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average flu&quot;</span>) <span class="sc">+</span></span>
+<span id="cb46-6"><a href="sql.html#cb46-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
 <p><img src="5_SQL_files/figure-html/visualize_dat-2.png" alt="" width="672" /></p>
 </div>
 <div id="conclusion-1" class="section level2 hasAnchor" number="5.9">

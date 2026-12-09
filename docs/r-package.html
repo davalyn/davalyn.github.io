@@ -29,7 +29,7 @@
   
   
 <link rel="prev" href="sql.html"/>
-<link rel="next" href="parameterized-rmarkdown.html"/>
+<link rel="next" href="references.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -227,7 +227,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.7" data-path="r-package.html"><a href="r-package.html#publishing-on-github"><i class="fa fa-check"></i><b>6.7</b> Publishing on GitHub</a></li>
 <li class="chapter" data-level="6.8" data-path="r-package.html"><a href="r-package.html#reflection"><i class="fa fa-check"></i><b>6.8</b> Reflection</a></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>7</b> Parameterized RMarkdown</a></li>
+<li class="chapter" data-level="7" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>7</b> References</a>
+<ul>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html"><i class="fa fa-check"></i><b>8</b> Parameterized RMarkdown</a></li>
 </ul>
 
       </nav>
@@ -318,15 +322,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">6.6</span> Vignette<a href="r-package.html#vignette" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>I also added a vignette explaining what the package does and how the different functions can be used. The vignette includes examples that allow users to try out the functions themselves.</p>
 <p>I checked whether the vignette was available using:</p>
-<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="r-package.html#cb45-1" tabindex="-1"></a><span class="fu">browseVignettes</span>(<span class="st">&quot;cleanDataTools&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="r-package.html#cb47-1" tabindex="-1"></a><span class="fu">browseVignettes</span>(<span class="st">&quot;cleanDataTools&quot;</span>)</span></code></pre></div>
 </div>
 <div id="publishing-on-github" class="section level2 hasAnchor" number="6.7">
 <h2><span class="header-section-number">6.7</span> Publishing on GitHub<a href="r-package.html#publishing-on-github" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>As the final step, I published my package in a public GitHub repository. This allows others to view my code and install the package themselves.</p>
 <p>The package can be installed directly from R using:</p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="r-package.html#cb46-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;davalyn/cleanDataTools&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="r-package.html#cb48-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;davalyn/cleanDataTools&quot;</span>)</span></code></pre></div>
 <p>After installation, the package can be loaded using:</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="r-package.html#cb47-1" tabindex="-1"></a><span class="fu">library</span>(cleanDataTools)</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="r-package.html#cb49-1" tabindex="-1"></a><span class="fu">library</span>(cleanDataTools)</span></code></pre></div>
 <p>I tested the installation myself and then ran all four functions again. All functions produced the expected results.</p>
 <p><img src="images/repo_overview.png" style="width:100.0%" /></p>
 <p><strong>GitHub-repository:</strong> <a href="https://github.com/davalyn/cleanDataTools">cleanDataTools</a></p>
@@ -346,7 +350,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         </div>
       </div>
 <a href="sql.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="parameterized-rmarkdown.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="references.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
