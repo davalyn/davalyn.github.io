@@ -3,7 +3,6 @@ site: bookdown::bookdown_site
 output: bookdown::gitbook
 bibliography: references.bib
 link-citations: true
-suppress-bibliography: true
 ---
 
 <div style="text-align: center;">
