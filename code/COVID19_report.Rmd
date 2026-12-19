@@ -1,0 +1,44 @@
+---
+title: "COVID-19 report"
+output: html_document
+params:
+  country: "Netherlands"
+  year: 2021
+  months: [10, 11, 12]
+---
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+covid_data <- read.csv(
+  "https://opendata.ecdc.europa.eu/covid19/nationalcasedeath_eueea_daily_ei/csv"
+)
+
+covid_selected <- covid_data %>%
+  filter(
+    countriesAndTerritories == params$country,
+    year == params$year,
+    month %in% params$months)
+head(covid_selected)
+
+covid_selected$dateRep <- as.Date(
+  covid_selected$dateRep,
+  format = "%d/%m/%Y")
+
+ggplot(covid_selected, aes(x = dateRep, y = cases)) +
+  geom_line() +
+  labs(
+    title = paste("Daily COVID-19 cases in", params$country),
+    x = "Date",
+    y = "Number of cases"
+  )
+
+ggplot(covid_selected, aes(x = dateRep, y = deaths)) +
+  geom_line() +
+  labs(
+    title = paste("Daily COVID-19 deaths in", params$country),
+    x = "Date",
+    y = "Number of deaths"
+  )
+```

@@ -68,3 +68,8 @@ reflection
 parameterized-rmarkdown
 references
 introduction-1
+introduction-2
+data-preparation
+parameterized-report
+results
+reflection-1
