@@ -1,4 +1,4 @@
-# Machine Learning for cancer classification
+# Machine Learning for COVID-19 classification
 
 <h4>Which new skill do you want to learn and why?</h4>
 
