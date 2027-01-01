@@ -237,6 +237,13 @@ top_genes$SYMBOL <- mapIds(org.Hs.eg.db,
                            keytype = "ENTREZID",
                            multiVals = "first")
 
+# Show the selected genes and their relative importance
+knitr::kable(
+  top_genes[, c("SYMBOL", "MeanDecreaseGini")],
+  digits = 2,
+  caption = "Ten genes with the highest Mean Decrease Gini in this fitted model"
+)
+
 # Plot top 10 most important genes
 ggplot(top_genes, aes(reorder(SYMBOL, MeanDecreaseGini), MeanDecreaseGini)) +
   geom_col() +
