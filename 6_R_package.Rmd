@@ -1,4 +1,4 @@
-# Building and sharing the cleanDataTools R package {#r-package}
+# R Package
 
 ## Introduction
 
