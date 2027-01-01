@@ -149,9 +149,9 @@ Albert Heijn, Nieuwegein, Netherlands | June 2025–Present
 
 ### Career direction
 
-My goal is to work in the biomedical or life sciences sector as a bioinformatics specialist, computational biologist or data scientist working with biological data. I am particularly interested in applying data science and machine-learning methods to molecular datasets, such as bulk and single-cell RNA-sequencing data.
+Over the next 1–2 years, I aim to complete an internship in bioinformatics, computational biology or biomedical data science and use that experience to prepare for an applied role in the biomedical or life-sciences sector. My longer-term goal is to work as a bioinformatics specialist, computational biologist or data scientist working with biological data. I am particularly interested in applying data science and machine-learning methods to molecular datasets, such as bulk and single-cell RNA-sequencing data.
 
-In my ideal role, I would combine biological understanding with computational analysis: processing complex datasets, developing and evaluating analytical models, interpreting the biological meaning of the results and communicating findings to researchers and multidisciplinary teams. I am interested in an industry or applied-research environment rather than pursuing a purely academic research career.
+My ideal role would combine biological understanding with computational analysis: processing complex datasets, developing and evaluating analytical models, interpreting the biological meaning of the results and communicating findings to researchers and multidisciplinary teams. I would like to work in an industry or applied-research environment, rather than pursue a purely academic research career.
 
 ### Current skills and preparation
 
