@@ -80,7 +80,7 @@ After installation, the package can be loaded using:
 library(cleanDataTools)
 ```
 
-I tested the installation myself and then ran all four functions again. All functions produced the expected results.
+In my original installation check, I ran all four functions and they produced the expected results. The subsequent one-column bug fix and additional regression test are newer changes; they still need to be tested in the updated package.
 
 ![](images/repo_overview.png){ width=100% }
 
