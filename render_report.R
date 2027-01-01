@@ -1,7 +1,7 @@
-country <- "Spain"
+country <- "Netherlands"
 year <- 2021
-months <- c(4, 5, 6)
-filename <- "COVID19_Spain.html"
+months <- c(1, 2, 3)
+filename <- "COVID19_report.html"
 
 # Generate report
 rmarkdown::render(
