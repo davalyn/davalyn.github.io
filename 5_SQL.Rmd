@@ -15,7 +15,7 @@ gapminder_data <- gapminder
 
 ## Checking and making the datasets tidy
 
-The dengue and flu datasets are initially stored in wide format, with each country represented by a separate column. We transform these datasets into long format using `pivot_longer()`.
+The dengue and flu datasets are initially stored in wide format, with each country represented by a separate column. I transform these datasets into long format using `pivot_longer()`.
 
 ```{r tidy_data}
 dengue_tidy <- dengue %>%
