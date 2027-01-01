@@ -147,9 +147,9 @@ SELECT
     dengue.dengue,
     flu.flu,
     gapminder.life_expectancy,
+    gapminder.fertility,
     gapminder.population,
-    gapminder.gdp,
-    gapminder.fertility
+    gapminder.gdp
 FROM dengue_yearly AS dengue
 INNER JOIN flu_yearly AS flu
     ON dengue.country = flu.country
