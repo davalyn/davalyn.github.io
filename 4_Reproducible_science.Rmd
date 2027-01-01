@@ -230,9 +230,9 @@ The researchers present a workflow for translating the nutritional composition o
 |---|---|---|
 | Study Purpose | Yes | The research objective is clearly described in the introduction. |
 | Data Availability Statement | Yes | A separate statement about data availability is provided. |
-| Data Location | GitHub repository: [StepDiet](https://github.com/maringos/StepDiet); model files: [BiGG database](http://bigg.ucsd.edu/). | The repository contains the R scripts and supplementary nutrient data. The metabolic model files are obtained separately from BiGG. |
+| Data Location | [StepDiet repository, article-linked version](https://github.com/maringos/StepDiet/tree/3385525); model files: [BiGG database](http://bigg.ucsd.edu/). | The article points to the R scripts and supplementary data in the StepDiet repository (commit 3385525). The metabolic model files are obtained separately from BiGG. |
 | Study Location | No | The manuscript describes an in-silico modelling workflow and does not report a geographical study location. A physical study site is not applicable to this analysis. |
-| Author Review | Professional corresponding-author contact information is provided in the manuscript. | The contact information is presented in a professional academic context. |
+| Author Review | `s.waschina@nutrinf.uni-kiel.de` (Silvio Waschina) and `c.kaleta@iem.uni-kiel.de` (Christoph Kaleta). | Both corresponding-author addresses use their university/institute domains and are presented with the authors’ academic affiliations. |
 | Ethics Statement | No | I did not identify a separate ethics statement in the manuscript. The study is a computational modelling analysis rather than a study involving newly recruited human participants. |
 | Funding Statement | Yes | Funding from the Deutsche Forschungsgemeinschaft is mentioned. |
 | Code Availability | Yes | The R scripts are publicly available in the [StepDiet repository](https://github.com/maringos/StepDiet). |
