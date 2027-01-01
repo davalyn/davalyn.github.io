@@ -1,8 +1,8 @@
-# R Package
+# Building and sharing the cleanDataTools R package
 
 ## Introduction
 
-For this assignment, I developed my own R package: **cleanDataTools**. The goal was to learn how to create an R package and make it available to others through GitHub.
+I developed the R package **cleanDataTools** to bring simple, reusable data-checking and cleaning functions together and make them available through GitHub.
 
 I chose to develop a package containing simple functions for checking and cleaning datasets. Before starting an analysis, it is useful to assess the quality of a dataset. Missing values and duplicate observations, for example, can affect subsequent analyses and their results.
 
@@ -48,11 +48,11 @@ I then used the `devtools::document()` command to generate the documentation fil
 
 To check whether my functions work correctly, I wrote a test for each function using `testthat`. The tests check whether missing values are counted correctly, duplicate rows are removed and the correct number of duplicate rows is reported.
 
-When running `devtools::test()`, all four tests passed.
+The original four function tests passed in my recorded test run. During a later review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a fifth regression test for a one-column data frame. The new test still needs to be executed, so the existing screenshot only documents the original four passing tests.
 
 ![](images/passing_tests.png){ width=50% }
 
-These tests provide evidence that the functions behave as expected for the basic cases covered by the test suite. They do not prove that every possible input or edge case is handled correctly. For example, the package could be extended with tests for empty data frames, columns without names and datasets without missing or duplicated values.
+The tests provide evidence that the functions behave as expected for the cases they cover. They do not prove that every possible input or edge case is handled correctly. In particular, the package could be extended with tests for empty data frames, columns without names and datasets without missing or duplicated values.
 
 ## Vignette
 
@@ -84,7 +84,7 @@ I tested the installation myself and then ran all four functions again. All func
 
 ![](images/repo_overview.png){ width=100% }
 
-**GitHub-repository:** [cleanDataTools](https://github.com/davalyn/cleanDataTools)
+**GitHub repository:** [cleanDataTools](https://github.com/davalyn/cleanDataTools) · [Package README](https://github.com/davalyn/cleanDataTools#readme)
 
 ## Reflection
 
