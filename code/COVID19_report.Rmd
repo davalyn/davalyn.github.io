@@ -19,12 +19,12 @@ covid_selected <- covid_data %>%
   filter(
     countriesAndTerritories == params$country,
     year == params$year,
-    month %in% params$months)
-head(covid_selected)
-
-covid_selected$dateRep <- as.Date(
-  covid_selected$dateRep,
-  format = "%d/%m/%Y")
+    month %in% params$months
+  ) %>%
+  mutate(
+    dateRep = as.Date(dateRep, format = "%d/%m/%Y")
+  ) %>%
+  arrange(dateRep)
 
 ggplot(covid_selected, aes(x = dateRep, y = cases)) +
   geom_line() +
