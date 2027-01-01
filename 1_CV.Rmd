@@ -147,13 +147,13 @@ Albert Heijn, Nieuwegein, Netherlands | June 2025–Present
 
 ## Future Career Plan
 
-### Where would you like to work in 1 or 2 years? What would your dream job look like?
+### Career direction
 
 My goal is to work in the biomedical or life sciences sector as a bioinformatics specialist, computational biologist or data scientist working with biological data. I am particularly interested in applying data science and machine-learning methods to molecular datasets, such as bulk and single-cell RNA-sequencing data.
 
 In my ideal role, I would combine biological understanding with computational analysis: processing complex datasets, developing and evaluating analytical models, interpreting the biological meaning of the results and communicating findings to researchers and multidisciplinary teams. I am interested in an industry or applied-research environment rather than pursuing a purely academic research career.
 
-### How prepared are you to start working towards your dream job? What skills do you already have?
+### Current skills and preparation
 
 Through my Life Sciences degree and Data Science specialisation, I have developed a foundation in programming, statistics and the analysis and interpretation of biological data. I have used R and RStudio for data cleaning, visualisation, statistical analysis and RNA-seq workflows. My project experience includes differential gene-expression analysis, single-cell data processing, reproducible reporting and collaborative development of an R Shiny application.
 
@@ -168,7 +168,7 @@ In addition, I have experience with:
 
 These skills provide me with a solid foundation to further develop towards a career in data science.
 
-### Which skills would you still like or need to learn?
+### Further development
 
 The most important skills I would still like to develop are:
 
