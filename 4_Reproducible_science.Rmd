@@ -24,6 +24,8 @@ data <- read_excel("data/CE.LIQ.FLOW.062_Tidydata.xlsx", sheet = "expParameters"
 I inspect the first rows and the structure of the dataset to check whether the data has been imported correctly and whether the variables have the correct data types.
 
 ```{r}
+# Inspect the imported data types for the variables used in the analysis
+str(data[c("RawData", "compName", "compConcentration")])
 head(data)
 ```
 
@@ -55,7 +57,7 @@ positive_concentration <- data[!is.na(data$compConcentration) &
 ggplot(positive_concentration, aes(
   x = compConcentration, y = RawData,
   colour = compName, shape = expType)) +
-  geom_jitter(width = 0.08, height = 0, alpha = 0.7) +
+  geom_jitter(width = 0, height = 0.15, alpha = 0.7) +
   facet_wrap(vars(compName, compUnit), scales = "free_x") +
   scale_x_log10() +
   labs(x = "Concentration (log10 scale; unit shown in each panel)",
@@ -65,6 +67,7 @@ ggplot(positive_concentration, aes(
 # Show zero-concentration controls separately because log10(0) is undefined
 zero_controls <- data[!is.na(data$compConcentration) &
                         data$compConcentration == 0 &
+                        !is.na(data$expType) &
                         data$expType != "experiment", ]
 
 ggplot(zero_controls, aes(
@@ -107,7 +110,7 @@ zero_controls_norm <- data[!is.na(data$compConcentration) &
 ggplot(positive_concentration_norm, aes(
   x = compConcentration, y = normalised,
   colour = compName, shape = expType)) +
-  geom_jitter(width = 0.08, height = 0, alpha = 0.7) +
+  geom_jitter(width = 0, height = 0.02, alpha = 0.7) +
   facet_wrap(vars(compName, compUnit), scales = "free_x") +
   scale_x_log10() +
   labs(x = "Concentration (log10 scale; unit shown in each panel)",
@@ -149,17 +152,43 @@ control_summary <- do.call(rbind, lapply(
 control_summary
 ```
 
-This is a descriptive comparison of the control measurements, not a statistical test. It makes the vehicle-control measurements visible alongside the other controls rather than treating normalisation as a substitute for checking them.
+This is a descriptive comparison of the control measurements, not a statistical test. In this dataset, the mean normalised responses are 1.00 for the negative control, approximately 0.58 for the positive control and approximately 1.07 for vehicle control A. The vehicle-control mean is therefore close to the negative-control baseline in this dataset, while the positive control shows a lower mean response. These values should be interpreted descriptively; they do not establish statistical significance. The comparison makes the vehicle-control measurements visible rather than treating normalisation as a substitute for checking them.
 
 ### Plan for further research: dose-response analysis
 
-For further research, a dose-response analysis could be performed to determine the IC50 using the `drc` R package.
+For further research, a dose-response analysis could be performed to estimate the IC50 using the `drc` R package. I would carry out the analysis separately for each chemical because the chemicals can have different concentration ranges and units.
 
-1. Install the `drc` package.
-2. Select a chemical and use its corresponding concentrations and measurements.
-3. Fit a dose-response model using a log-logistic model.
-4. Visualise the dose-response curve.
-5. Calculate the IC50 concentration.
+1. Inspect the concentration units and select one chemical. Keep only experimental observations for that chemical with positive, numeric concentrations; zero-dose controls cannot be included in a logarithmic dose-response model.
+2. Inspect the response values and replicate distribution at each concentration. Decide whether the response should be analysed as raw offspring counts or as values normalised to the negative control, and document that choice.
+3. Fit a four-parameter log-logistic model using `drc::drm()` and `drc::LL.4()`. Check whether the fitted curve and its upper and lower limits are biologically plausible.
+4. Plot the fitted curve together with the observations and inspect residuals and model fit. If the model does not describe the data adequately, investigate the data and model assumptions before interpreting an estimate.
+5. Estimate the concentration producing a 50% effect with `drc::ED()`, report its confidence interval and the concentration unit, and compare the estimate with the tested concentration range. An IC50 should only be reported when the response definition and fitted curve support that interpretation.
+
+The following is an illustrative code structure; it has not been run as part of this portfolio:
+
+```r
+library(drc)
+
+chemical_data <- subset(
+  data,
+  compName == "CHEMICAL_NAME" &
+    expType == "experiment" &
+    !is.na(compConcentration) &
+    compConcentration > 0 &
+    !is.na(normalised)
+)
+
+dose_model <- drm(
+  normalised ~ compConcentration,
+  data = chemical_data,
+  fct = LL.4(names = c("Slope", "Lower", "Upper", "IC50"))
+)
+
+plot(dose_model, type = "all")
+ED(dose_model, 50, interval = "delta")
+```
+
+Before using this workflow, I would replace `CHEMICAL_NAME` with one of the chemical names in the dataset and check that enough distinct positive concentrations and replicates are available.
 
 ## Assessing reproducibility
 
@@ -185,7 +214,7 @@ The researchers present a workflow for translating the nutritional composition o
 | Data Availability Statement | Yes | A separate statement about data availability is provided. |
 | Data Location | Yes | The article links to a public GitHub repository containing project materials. |
 | Study Location | Not applicable / unclear | The paper describes a computational modelling workflow; a physical study location is not central to the analysis. |
-| Author Contact | Yes | Corresponding-author contact details are provided. |
+| Author Review | Yes | The manuscript provides corresponding-author contact details; the supplied contact information appears professional. |
 | Ethics Statement | Not identified | I did not identify a separate ethics statement in the material reviewed; this may not be relevant to the computational modelling work. |
 | Funding Statement | Yes | Funding from the Deutsche Forschungsgemeinschaft is mentioned. |
 | Code Availability | Yes | The R scripts are publicly available on GitHub. |
