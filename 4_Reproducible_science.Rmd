@@ -29,7 +29,7 @@ head(data)
 
 ### Scatterplot of the raw data
 
-I create scatterplots to visualise the relationship between chemical concentration and the measured response (`RawData`). The concentration column is stored as text and includes decimal commas in some rows, so I convert decimal commas to decimal points before parsing it. I also inspect the concentration units: because some chemicals are expressed in different units (for example, percentages and nanomolar concentrations), I use separate panels with independent x-axis scales rather than plotting unlike units on one common axis. A pseudo-log transformation keeps zero-concentration controls visible.
+I create scatterplots to visualise the relationship between chemical concentration and the measured response (`RawData`). The concentration column is stored as text and includes decimal commas in some rows, so I convert decimal commas to decimal points before parsing it. Because the chemicals use different concentration units, I use separate panels for each chemical and unit. The assignment asks for a log10 transformation, so the main dose-response plots use a logarithmic x-axis and include only measurements with a positive concentration. Zero-concentration controls cannot be displayed on a log10 axis; I therefore show these controls in a separate plot.
 
 ```{r}
 concentration_text <- trimws(as.character(data$compConcentration))
@@ -48,14 +48,32 @@ data$compConcentration <- concentration_numeric
 # Check which units are present before plotting
 table(data$compUnit, useNA = "ifany")
 
-ggplot(data, aes(
+# A log10 axis can only display positive concentrations
+positive_concentration <- data[!is.na(data$compConcentration) &
+                                 data$compConcentration > 0, ]
+
+ggplot(positive_concentration, aes(
   x = compConcentration, y = RawData,
   colour = compName, shape = expType)) +
-  geom_point(alpha = 0.7) +
+  geom_jitter(width = 0.08, height = 0, alpha = 0.7) +
   facet_wrap(vars(compName, compUnit), scales = "free_x") +
-  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
-  labs(x = "Concentration (unit shown in each panel; pseudo-log scale)",
+  scale_x_log10() +
+  labs(x = "Concentration (log10 scale; unit shown in each panel)",
        y = "RawData", colour = "Chemical", shape = "Experiment type") +
+  theme_bw()
+
+# Show zero-concentration controls separately because log10(0) is undefined
+zero_controls <- data[!is.na(data$compConcentration) &
+                        data$compConcentration == 0 &
+                        data$expType != "experiment", ]
+
+ggplot(zero_controls, aes(
+  x = expType, y = RawData,
+  colour = compName, shape = expType)) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.7) +
+  facet_wrap(vars(compName, compUnit), scales = "free_y") +
+  labs(x = "Zero-concentration control", y = "RawData",
+       colour = "Chemical", shape = "Experiment type") +
   theme_bw()
 ```
 
@@ -76,16 +94,27 @@ mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
 
 ### Scatterplot of the normalised data
 
-I create a second scatterplot to visualise the normalised measurements. The same unit-specific panels and pseudo-log transformation are used for the normalised measurements.
+I create a second set of scatterplots to visualise the normalised measurements. As above, the dose-response plot uses a log10 x-axis for positive concentrations, while zero-concentration controls are shown separately.
 
 ```{r}
-ggplot(data, aes(x = compConcentration, y = normalised,
-                 colour = compName, shape = expType)) +
-  geom_point(alpha = 0.7) +
+ggplot(positive_concentration, aes(
+  x = compConcentration, y = normalised,
+  colour = compName, shape = expType)) +
+  geom_jitter(width = 0.08, height = 0, alpha = 0.7) +
   facet_wrap(vars(compName, compUnit), scales = "free_x") +
-  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
-  labs(x = "Concentration (unit shown in each panel; pseudo-log scale)",
+  scale_x_log10() +
+  labs(x = "Concentration (log10 scale; unit shown in each panel)",
        y = "Normalised RawData", colour = "Chemical", shape = "Experiment type") +
+  theme_bw()
+
+# Normalised zero-concentration controls
+ggplot(zero_controls, aes(
+  x = expType, y = normalised,
+  colour = compName, shape = expType)) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.7) +
+  facet_wrap(vars(compName, compUnit), scales = "free_y") +
+  labs(x = "Zero-concentration control", y = "Normalised RawData",
+       colour = "Chemical", shape = "Experiment type") +
   theme_bw()
 ```
 
