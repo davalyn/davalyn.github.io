@@ -1,16 +1,16 @@
-output_path <- rmarkdown::render(
-  "code/COVID19_report.Rmd",
-  params = list(
-    country = "Netherlands",
-    year = 2021,
-    months = c(1, 2, 3)
-  )
-)
+country <- "Spain"
+year <- 2021
+months <- c(4, 5, 6)
+filename <- "COVID19_Spain.html"
 
-# Copy the rendered report into the GitHub Pages output directory
-dir.create("docs", showWarnings = FALSE)
-file.copy(
-  from = output_path,
-  to = file.path("docs", "COVID19_report.html"),
-  overwrite = TRUE
+# Generate report
+rmarkdown::render(
+  "code/COVID19_report.Rmd",
+  output_file = filename,
+  output_dir = "docs",
+  params = list(
+    country = country,
+    year = year,
+    months = months
+  )
 )
