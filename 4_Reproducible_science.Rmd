@@ -31,7 +31,7 @@ head(data)
 
 ### Scatterplot of the raw data
 
-I create scatterplots to visualise the relationship between chemical concentration and the measured response (`RawData`). The concentration column is stored as text and includes decimal commas in some rows, so I convert decimal commas to decimal points before parsing it. Because the chemicals use different concentration units, I use separate panels for each chemical and unit. The assignment asks for a log10 transformation, so the main dose-response plots use a logarithmic x-axis and include only measurements with a positive concentration. Zero-concentration controls cannot be displayed on a log10 axis; I therefore show these controls in a separate plot.
+I create scatterplots to visualise the relationship between chemical concentration and the measured response (`RawData`). The concentration column is stored as text and includes decimal commas in some rows, so I convert decimal commas to decimal points before parsing it. Because the chemicals use different concentration units, I use separate panels for each chemical and unit. The assignment asks for a log10 transformation, so the main dose-response plots use a logarithmic x-axis and include only measurements with a positive concentration. Zero-concentration controls cannot be displayed on a log10 axis; I therefore show these controls in a separate plot. Rows missing a variable needed for a particular plot are excluded from that plot, and the number of excluded positive-dose rows is reported in the code output.
 
 ```{r}
 concentration_text <- trimws(as.character(data$compConcentration))
@@ -51,8 +51,17 @@ data$compConcentration <- concentration_numeric
 table(data$compUnit, useNA = "ifany")
 
 # A log10 axis can only display positive concentrations
-positive_concentration <- data[!is.na(data$compConcentration) &
+positive_plot_complete <- complete.cases(
+  data[, c("RawData", "compName", "compConcentration", "compUnit", "expType")]
+)
+positive_concentration <- data[positive_plot_complete &
                                  data$compConcentration > 0, ]
+
+message("Positive-dose plot: ", nrow(positive_concentration),
+        " complete observations; ",
+        sum(!positive_plot_complete & !is.na(data$compConcentration) &
+              data$compConcentration > 0),
+        " positive-dose rows excluded because a plotted variable is missing.")
 
 ggplot(positive_concentration, aes(
   x = compConcentration, y = RawData,
@@ -65,9 +74,11 @@ ggplot(positive_concentration, aes(
   theme_bw()
 
 # Show zero-concentration controls separately because log10(0) is undefined
-zero_controls <- data[!is.na(data$compConcentration) &
+zero_control_complete <- complete.cases(
+  data[, c("RawData", "compName", "compConcentration", "compUnit", "expType")]
+)
+zero_controls <- data[zero_control_complete &
                         data$compConcentration == 0 &
-                        !is.na(data$expType) &
                         data$expType != "experiment", ]
 
 ggplot(zero_controls, aes(
@@ -100,11 +111,13 @@ mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
 I create a second set of scatterplots to visualise the normalised measurements. As above, the dose-response plot uses a log10 x-axis for positive concentrations, while zero-concentration controls are shown separately.
 
 ```{r}
-positive_concentration_norm <- data[!is.na(data$compConcentration) &
+normalised_plot_complete <- complete.cases(
+  data[, c("normalised", "compName", "compConcentration", "compUnit", "expType")]
+)
+positive_concentration_norm <- data[normalised_plot_complete &
                                     data$compConcentration > 0, ]
-zero_controls_norm <- data[!is.na(data$compConcentration) &
+zero_controls_norm <- data[zero_control_complete &
                              data$compConcentration == 0 &
-                             !is.na(data$expType) &
                              data$expType != "experiment", ]
 
 ggplot(positive_concentration_norm, aes(
