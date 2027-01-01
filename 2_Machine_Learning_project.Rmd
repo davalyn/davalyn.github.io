@@ -1,10 +1,10 @@
 # Classifying COVID-19 using whole-blood gene expression data {#machine-learning-for-covid-19-classification}
 
-<h4>Which new skill do you want to learn and why?</h4>
+## Learning objective
 
-I want to learn how to apply machine learning to biological data using R. I already have experience with R and RNA-seq data analysis, but machine learning is a new skill for me. Since I want to further develop my skills in bioinformatics and computational biology, I would like to learn how algorithms can recognise patterns and make predictions.
+This project develops my ability to apply machine-learning methods to biological data using R. Building on my experience with R and RNA-seq analysis, I focused on how a supervised algorithm can identify patterns in gene-expression profiles and use them to classify samples.
 
-<h4>How are you going to learn this skill and what is your plan?</h4>
+## Learning approach
 
 With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The initial plan included comparing different models. In the final analysis, I trained one Random Forest model. The evaluation therefore describes this model's performance; it does not show that it is better than alternative algorithms.
 
@@ -19,13 +19,13 @@ With 32 hours available for this project, my initial plan was as follows. During
 | Reporting the results | 4 hours |
 | **Total** | **32 hours** |
 
-<h4>How are you going to demonstrate that you have mastered this skill?</h4>
+## Applied machine-learning analysis
 
-I want to use a publicly available gene expression dataset to answer the following research question:
+I used the publicly available GEO dataset GSE152641 to address the following research question:
 
 *"Can a Random Forest model distinguish between COVID-19 patients and healthy controls using whole-blood gene-expression data?"*
 
-The final product will be a self-written R Markdown document in which I present the code, data processing, visualisations, results and conclusions. This will demonstrate that I can independently process a dataset, apply machine learning and correctly interpret the results.
+The analysis is documented in this R Markdown chapter, including the code, data processing, visualisations, model evaluation and interpretation. It demonstrates how I processed a biological dataset, applied a classifier and critically assessed its performance.
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(message = FALSE, warning = FALSE)
