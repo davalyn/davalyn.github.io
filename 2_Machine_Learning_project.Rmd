@@ -1,4 +1,4 @@
-# Machine Learning for COVID-19 classification
+# Classifying COVID-19 using whole-blood gene expression data
 
 <h4>Which new skill do you want to learn and why?</h4>
 
@@ -6,7 +6,7 @@ I want to learn how to apply machine learning to biological data using R. I alre
 
 <h4>How are you going to learn this skill and what is your plan?</h4>
 
-With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The final workflow below documents the methods that were actually used.
+With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The initial plan included comparing different models. In the final analysis, I trained one Random Forest model. The evaluation therefore describes this model's performance; it does not show that it is better than alternative algorithms.
 
 | Activity | Time |
 |---|---:|
@@ -15,7 +15,7 @@ With 32 hours available for this project, my initial plan was as follows. During
 | Finding and exploring a dataset | 3 hours |
 | Data preprocessing | 5 hours |
 | Applying Random Forest | 6 hours |
-| Evaluating and comparing models | 5 hours |
+| Evaluating model performance and interpreting results | 5 hours |
 | Reporting the results | 4 hours |
 | **Total** | **32 hours** |
 
@@ -23,7 +23,7 @@ With 32 hours available for this project, my initial plan was as follows. During
 
 I want to use a publicly available gene expression dataset to answer the following research question:
 
-*"Can machine learning algorithms distinguish between healthy and COVID-19-affected tissue based on gene expression data?"*
+*"Can a Random Forest model distinguish between COVID-19 patients and healthy controls using whole-blood gene-expression data?"*
 
 The final product will be a self-written R Markdown document in which I present the code, data processing, visualisations, results and conclusions. This will demonstrate that I can independently process a dataset, apply machine learning and correctly interpret the results.
 
@@ -33,7 +33,7 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE)
 
 ## Importing Packages and Data
 
-In this step, we load the required packages and import the gene expression data from GEO dataset GSE152641.
+In this step, I load the required packages and import gene-expression data from GEO dataset [GSE152641](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152641). The study profiled whole-blood RNA from 62 patients with COVID-19 and 24 healthy controls [@gse152641].
 
 ```{r import_data}
 library(edgeR)
@@ -112,7 +112,7 @@ table(samples$group)
 
 ## Data Filtering and Normalisation
 
-We first split the data and filter genes exclusively based on the training set.
+I first split the samples and filter genes using only the training set. The GEO dataset contains whole-blood samples, so the classification concerns blood-based host-response profiles rather than different tissue types.
 
 ```{r data_preparation}
 # Set a seed to ensure reproducible results
@@ -165,6 +165,8 @@ rf_model <- randomForest(x = x_train, y = y_train,
                          ntree = 500, importance = TRUE)
 rf_model
 ```
+
+The model was fitted with 500 trees. I did not tune this value systematically. The output reports 123 candidate variables per split (`mtry`), which is the Random Forest classification default of the square root of the 15,282 filtered genes (rounded down).
 
 ## Evaluating the Model on the Test Set
 
@@ -240,7 +242,7 @@ The model achieved an accuracy of 93.75% and an AUC of 0.9792 on the test set. T
 
 Although the accuracy was high, it was not statistically significantly higher than the No Information Rate of 75% (p = 0.06348). This means that, based on this test set, there is insufficient statistical evidence to conclude that the accuracy is higher than that of a model that always predicts the most common class.
 
-The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a random test split from the same GEO dataset as the training data. Samples may share study-specific characteristics, such as recruitment, sample handling and sequencing procedures. Therefore, this split does not establish that the model generalises to a different hospital, cohort or technical platform, and no independent external validation was performed.
+The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a random test split from the same GEO dataset as the training data. Although gene filtering used training samples only, TMM normalisation was calculated using all samples, including the test samples. The test-set labels were not used, but the test expression distributions contributed to the normalisation factors; a stricter prospective workflow would estimate and apply preprocessing using training data only. Samples may share study-specific characteristics, such as recruitment, sample handling and sequencing procedures. Therefore, this split does not establish that the model generalises to a different hospital, cohort or technical platform, and no independent external validation was performed.
 
 During preprocessing, genes were selected based on the training set. TMM normalisation factors were calculated for all samples, using a training sample as the reference and without using the group labels. Although this step is not supervised by the outcome, the test samples contribute to estimating their own normalisation factors. The test set is therefore not completely isolated from preprocessing. A stricter prospective workflow would define and document a training-derived normalisation strategy and apply it to future samples without using information from the evaluation cohort.
 
