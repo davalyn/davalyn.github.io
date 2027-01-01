@@ -47,6 +47,9 @@ if (any(conversion_failed)) {
 
 data$compConcentration <- concentration_numeric
 
+# Confirm the variables now have the intended data types
+str(data[c("RawData", "compName", "compConcentration")])
+
 # Check which units are present before plotting
 table(data$compUnit, useNA = "ifany")
 
@@ -57,11 +60,11 @@ positive_plot_complete <- complete.cases(
 positive_concentration <- data[positive_plot_complete &
                                  data$compConcentration > 0, ]
 
-message("Positive-dose plot: ", nrow(positive_concentration),
-        " complete observations; ",
-        sum(!positive_plot_complete & !is.na(data$compConcentration) &
-              data$compConcentration > 0),
-        " positive-dose rows excluded because a plotted variable is missing.")
+cat("Positive-dose plot:", nrow(positive_concentration),
+    "complete observations;",
+    sum(!positive_plot_complete & !is.na(data$compConcentration) &
+          data$compConcentration > 0),
+    "positive-dose rows excluded because a plotted variable is missing.\\n")
 
 ggplot(positive_concentration, aes(
   x = compConcentration, y = RawData,
