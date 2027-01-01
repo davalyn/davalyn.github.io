@@ -102,6 +102,7 @@ Developed a custom R package containing at least four self-written and reusable 
 - Published the package on GitHub, making it installable using `devtools::install_github()`.
 - Used Git and GitHub for version control and package sharing.
 - Published the package with installation instructions in the [cleanDataTools GitHub repository](https://github.com/davalyn/cleanDataTools).
+- Summarised the package structure and development process in the [portfolio chapter](r-package.html).
 
 ### Healthcare Technology Assessment Model for AI in Radiology
 
