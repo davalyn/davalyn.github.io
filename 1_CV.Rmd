@@ -16,15 +16,15 @@ Nieuwegein, UT
 
 ## Professional Summary
 
-Life Sciences student with a background in Biomedical Laboratory Research (BML) and a growing specialisation in Biomedical Data Science and Bioinformatics. Combines practical laboratory knowledge with strong skills in programming, statistical data analysis and biological data interpretation. Experienced in analysing RNA-seq data, visualising biological data, programming in R and Bash, developing custom R packages, building interactive Shiny applications and creating reproducible workflows using R Markdown, Git and GitHub. Interested in applying statistical and computational methods to identify patterns, uncover biological insights and support data-driven research in biomedical datasets.
+Life Sciences student specialising in Data Science, with a background in biomedical laboratory research and a strong interest in bioinformatics and computational biology. Combines laboratory knowledge with experience in R-based biological data analysis, RNA-seq workflows, statistical analysis and data visualisation. Has worked with bulk and single-cell RNA-seq data, reproducible research workflows, Git and GitHub, SQL, R package development and an R Shiny application for health technology assessment. Interested in applying computational and machine-learning methods to biomedical and molecular datasets.
 
 ---
 
 ## Technical Skills
 
-**Programming:** R · Bash · SQL
+**Programming:** R · Bash · SQL (PostgreSQL; foundational)
 
-**Bioinformatics:** Single-cell/bulk RNA-seq · Differential gene expression · DESeq2 · Seurat
+**Bioinformatics:** Bulk RNA-seq · Single-cell RNA-seq · Differential gene expression · DESeq2 · Seurat · Rsubread · featureCounts
 
 **Data Analysis & Statistics:** Parametric and non-parametric statistical tests · Independent and paired t-tests · ANOVA · Shapiro-Wilk test · Levene's test · Statistical significance testing · Data normalisation · Exploratory data analysis · PCA
 
@@ -38,21 +38,25 @@ Life Sciences student with a background in Biomedical Laboratory Research (BML) 
 
 ## Education
 
-**BSc Life Sciences**  
-HU University of Applied Sciences, Netherlands | 2024–Present
+**BSc Life Sciences (Biology and Medical Laboratory Research)**  
+HU University of Applied Sciences, Netherlands | September 2024–expected June 2028
+
+**Specialisation:** Data Science
+
+**Planned minor:** Artificial Intelligence, University of Amsterdam (February–July 2027)
 
 **Relevant Coursework:**  
 Molecular Cell Biology and Techniques · Microbiology, Immunology and Techniques · Gene Expression and Protein Analysis Techniques · Biomedical Theory and Techniques · Bioinformatics and Programming in R · Data Processing · Research Projects 1 and 2 · Data Science for Biology 1 and 2
 
-Completed the first 3 years of the programme Biomedical Laboratory Research (BML) and obtained the propaedeutic certificate (60 ECTS).
+Obtained the propaedeutic certificate (60 ECTS).
 
 ---
 
 ## Projects & Research
 
-### Single-cell RNA-seq Analysis of Liver and Kidney Tissue
+### Bulk RNA-seq Analysis of Liver and Kidney Tissue
 
-Analysed single-cell RNA-seq data to investigate differences in gene expression between liver and kidney tissue.
+Analysed bulk RNA-seq data to investigate differences in gene expression between liver and kidney tissue.
 
 **Methods & Tools:** Rsubread · featureCounts · DESeq2 · PCA · Volcano plots · Heatmaps · Gene Ontology (GO) enrichment analysis · R Markdown
 
@@ -132,15 +136,13 @@ Albert Heijn, Nieuwegein, Netherlands | June 2025–Present
 
 ### Where would you like to work in 1 or 2 years? What would your dream job look like?
 
-I would like to work as a junior data scientist or data engineer within the life sciences sector. I find it very interesting to solve biological problems using programming and data analysis. 
+My goal is to work in the biomedical or life sciences sector as a bioinformatics specialist, computational biologist or data scientist working with biological data. I am particularly interested in applying data science and machine-learning methods to molecular datasets, such as bulk and single-cell RNA-sequencing data.
 
-In my ideal job, I would work with large biological datasets, such as RNA sequencing data. I want to be able to independently perform analyses and interpret the results to provide clear answers. I would also enjoy working alongside other data scientists in this field.
+In my ideal role, I would combine biological understanding with computational analysis: processing complex datasets, developing and evaluating analytical models, interpreting the biological meaning of the results and communicating findings to researchers and multidisciplinary teams. I am interested in an industry or applied-research environment rather than pursuing a purely academic research career.
 
 ### How prepared are you to start working towards your dream job? What skills do you already have?
 
-During my specialisation in Data Science, I have already built a foundation in programming, statistics, and the analysis and interpretation of biological data.
-
-I have extensive experience with R and RStudio, which I have used for data analysis, data visualisation and RNA sequencing analyses. I am also familiar with statistical tests, interpreting results and analysing differential gene expression.
+Through my Life Sciences degree and Data Science specialisation, I have developed a foundation in programming, statistics and the analysis and interpretation of biological data. I have used R and RStudio for data cleaning, visualisation, statistical analysis and RNA-seq workflows. My project experience includes differential gene-expression analysis, single-cell data processing, reproducible reporting and collaborative development of an R Shiny application.
 
 In addition, I have experience with:
 
@@ -157,7 +159,7 @@ These skills provide me with a solid foundation to further develop towards a car
 
 The most important skills I would still like to develop are:
 
-- **Python:** This programming language is widely used in data science.
-- **Machine Learning:** Developing predictive models for large datasets.
-- **SQL:** Writing more complex queries and working more efficiently with databases.
-- **Advanced Bioinformatics:** Gaining more experience with genomic data, RNA sequencing and other similar techniques.
+- **Python:** Build practical proficiency in Python and its data-science and bioinformatics ecosystem.
+- **Machine learning:** Deepen my knowledge of model selection, validation, feature selection and interpretation, especially for high-dimensional molecular data.
+- **Advanced bioinformatics:** Gain further experience with genomics, single-cell analysis and multi-omics data.
+- **Data engineering:** Improve my skills in database design, advanced SQL and scalable data-processing workflows.
