@@ -19,7 +19,7 @@ My package contains four self-written functions. Each function is stored in a se
 | `count_duplicates()` | Counts the number of duplicated rows, excluding the first occurrence of each row. |
 | `remove_duplicates()` | Removes duplicate rows while keeping the first occurrence. |
 
-Together, these functions provide a small set of reusable operations for inspecting and cleaning tabular data before further analysis.
+Together, these functions provide a small set of reusable operations for inspecting and cleaning tabular data before further analysis. The functions are intentionally small wrappers around base R operations. They expect a data frame and do not yet provide extensive input validation or configurable handling of missing values; these are limitations I would address before using the package in a larger production workflow.
 
 ## Package structure
 
