@@ -1,4 +1,4 @@
-# Data management
+# Organising data and analysis projects
 
 In this section, I demonstrate how I applied the Guerrilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
 
@@ -26,22 +26,22 @@ knitr::include_graphics("images/readme1.png")
 
 ## Portfolio repository
 
-I also applied the same principles to my DSFB2 portfolio repository. I organised the files into separate folders to keep related materials together and make the repository easier to navigate. I added a README file to describe the repository and explain its organisation.
+I also applied the same principles to my DSFB2 portfolio repository. I keep source chapters, data, supporting code, images and rendered website files in separate folders. This separates the editable source material from the published output and makes the repository easier to navigate. I added a README file to describe the repository and explain its organisation.
 
 ### Folder structure
 
-The folder structure of my portfolio repository was inspected using the `dir_tree()` function from the `fs` package.
+The current repository structure can be inspected directly with `fs::dir_tree()`. Unlike a static screenshot, this output is generated from the repository at render time and therefore stays aligned with the files in the project.
 
-```{r portfolio-structure, echo=FALSE, out.width="50%"}
-knitr::include_graphics("images/folder_structure2.png")
+```{r portfolio-structure}
+fs::dir_tree(".", recurse = 1)
 ```
 
 ### README file
 
-The README file describes the contents of my portfolio repository and provides an overview of its organisation.
+The README documents the purpose of the repository, the contents of the portfolio and the folder structure. I display its current contents directly from the file so that the documentation shown here does not become an outdated screenshot.
 
-```{r screenshot-readme2, echo=FALSE, out.width="80%"}
-knitr::include_graphics("images/readme2.png")
+```{r portfolio-readme}
+cat(readLines("README.md"), sep = "\n")
 ```
 
 ## Reflection
