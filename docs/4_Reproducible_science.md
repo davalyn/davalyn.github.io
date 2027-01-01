@@ -45,7 +45,7 @@ head(data)
 
 ### Scatterplot of the raw data
 
-I create a scatterplot to visualise the relationship between chemical concentration and the number of offspring. Different colours represent the chemicals, while different shapes represent the experimental conditions.
+I create a scatterplot to visualise the relationship between chemical concentration and the measured response (`RawData`). Different colours represent the chemicals, while different shapes represent the experimental conditions. A pseudo-log transformation is used on the concentration axis so that zero-concentration controls can remain visible; a conventional log10 axis cannot display zero.
 
 
 ``` r
@@ -55,8 +55,8 @@ ggplot(data, aes(
   x = compConcentration, y = RawData,
   colour = compName, shape = expType)) +
   geom_point(position = position_jitter(width = 0.1, height = 0.5), alpha = 0.7) +
-  scale_x_log10() +
-  labs(x = "Concentration (log10)", y = "RawData",
+  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
+  labs(x = "Concentration (pseudo-log scale)", y = "RawData",
        colour = "Chemical", shape = "Experiment type") +
   theme_bw()
 ```
@@ -71,6 +71,9 @@ I normalise the data using the mean of the negative control. This makes the mean
 ``` r
 negative_mean <- mean(data$RawData[data$expType == "controlNegative"], na.rm = TRUE)
 
+# Check that the reference value is usable before normalisation
+stopifnot(is.finite(negative_mean), negative_mean > 0)
+
 data$normalised <- data$RawData / negative_mean
 
 mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
@@ -82,15 +85,15 @@ mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
 
 ### Scatterplot of the normalised data
 
-I create a second scatterplot to visualise the normalised measurements.
+I create a second scatterplot to visualise the normalised measurements. The same pseudo-log transformation is used so that zero-concentration controls are not silently omitted.
 
 
 ``` r
 ggplot(data, aes(x = compConcentration, y = normalised,
                  colour = compName, shape = expType)) +
   geom_point(position = position_jitter(width = 0.1, height = 0.01), alpha = 0.7) +
-  scale_x_log10() +
-  labs(x = "Concentration (log10)", y = "Normalised RawData",
+  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
+  labs(x = "Concentration (pseudo-log scale)", y = "Normalised RawData",
        colour = "Chemical", shape = "Experiment type") +
   theme_bw()
 ```
@@ -129,7 +132,7 @@ Marinos et al. (2020). *Defining the nutritional input for genome-scale metaboli
 
 ### Methods and results
 
-The researchers developed a roadmap using *E. coli* and LB medium. They used R to analyse the nutritional composition and predict bacterial growth. The results show that different nutrients, such as amino acids and carbohydrates, influence the predicted growth.
+The researchers present a workflow for translating the nutritional composition of a growth medium into model inputs for genome-scale metabolic modelling. Their case study uses *E. coli* and LB medium and applies constraint-based modelling, including Flux Balance Analysis, to investigate how the representation of nutrients affects predicted growth. This is a model-based analysis; predicted growth should not be confused with a direct measurement of bacterial growth.
 
 ### Transparency criteria
 
@@ -137,10 +140,10 @@ The researchers developed a roadmap using *E. coli* and LB medium. They used R t
 |---|---|---|
 | Study Purpose | Yes | The research objective is clearly described. |
 | Data Availability Statement | Yes | A separate statement about data availability is provided. |
-| Data Location | GitHub | Data and R scripts are available on GitHub. |
-| Study Location | No | No specific location is mentioned. |
-| Author Review | Yes | The authors provide their email addresses. |
-| Ethics Statement | No | No separate ethics statement is included. |
+| Data Location | Yes | The article links to a public GitHub repository containing project materials. |
+| Study Location | Not applicable / unclear | The paper describes a computational modelling workflow; a physical study location is not central to the analysis. |
+| Author Contact | Yes | Corresponding-author contact details are provided. |
+| Ethics Statement | Not identified | I did not identify a separate ethics statement in the material reviewed; this may not be relevant to the computational modelling work. |
 | Funding Statement | Yes | Funding from the Deutsche Forschungsgemeinschaft is mentioned. |
 | Code Availability | Yes | The R scripts are publicly available on GitHub. |
 
@@ -148,16 +151,18 @@ The researchers developed a roadmap using *E. coli* and LB medium. They used R t
 
 <h4>Code description</h4>
 
-The R code uses a metabolic model of *E. coli* to investigate how nutrients influence predicted bacterial growth. Flux Balance Analysis is used for this purpose. The code calculates the effects of additional nutrients and visualises the results using bar plots.
+The repository contains R scripts for the computational workflow described in the article. The analysis uses a genome-scale metabolic model and Flux Balance Analysis to calculate predicted growth under different nutrient-input assumptions. The scripts then summarise and visualise model outputs. This description is based on the article and repository materials; it should not be read as a claim that I independently verified every modelling step.
 
 <h4>Readability</h4>
 
 **Score: 3/5**
 
-The code contains clear comments and is organised into sections. However, some functions and calculations are too complex for me to fully understand. I also had to adjust the file paths several times.
+The code contains comments and is divided into sections, which helps the reader follow the workflow. However, some modelling functions and calculations are difficult to interpret without additional explanation of the model inputs and assumptions. I also had to adjust file paths to match my local folder structure. Clearer documentation of the expected directory structure and the role of the main functions would improve readability.
 
 <h4>Reproducibility</h4>
 
 **Score: 2/5**
 
-I attempted to run the analysis in RStudio, but encountered installation problems with `glpkAPI`. As a result, I was unable to reproduce the figures. Although the code and data are publicly available, the analysis requires adjustments before it can be executed successfully.
+I attempted to run the analysis in RStudio, but encountered installation problems with `glpkAPI`, a dependency used by the optimisation workflow. As a result, I was unable to reproduce the figures and cannot claim that I independently verified the reported results. The availability of code and data is an important first step, but it does not by itself guarantee computational reproducibility. A complete reproduction would also require documented package and system dependencies, a clearly specified execution order, stable input paths and confirmation that the scripts run from a clean environment.
+
+My assessment is therefore limited to the transparency of the materials and my attempted execution. The score reflects the difficulty I encountered in reproducing the analysis in my environment, not proof that the authors' code cannot run in another correctly configured environment.

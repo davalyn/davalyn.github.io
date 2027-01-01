@@ -2,16 +2,16 @@
 
 <h4>Which new skill do you want to learn and why?</h4>
 
-I want to learn how to apply Machine Learning to biological data using R. I already have experience with R and RNA-seq data analysis, but Machine Learning is a completely new skill for me. Since I want to further develop my skills in bioinformatics and computational biology, I would like to learn how algorithms can recognise patterns and make predictions.
+I want to learn how to apply machine learning to biological data using R. I already have experience with R and RNA-seq data analysis, but machine learning is a new skill for me. Since I want to further develop my skills in bioinformatics and computational biology, I would like to learn how algorithms can recognise patterns and make predictions.
 
 <h4>How are you going to learn this skill and what is your plan?</h4>
 
-With 32 hours available for this project, my plan is as follows:
+With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The final workflow below documents the methods that were actually used.
 
 | Activity | Time |
 |---|---:|
 | Machine Learning theory and fundamentals | 4 hours |
-| Learning to work with tidymodels | 5 hours |
+| Learning the modelling workflow and R packages | 5 hours |
 | Finding and exploring a dataset | 3 hours |
 | Data preprocessing | 5 hours |
 | Applying Random Forest | 6 hours |
@@ -86,6 +86,12 @@ samples <- data.frame(
 # Match samples with count data
 samples <- samples[match(colnames(counts), samples$sample), ]
 
+# Check that every count-matrix sample has matching metadata
+stopifnot(!anyNA(samples$sample))
+stopifnot(identical(as.character(samples$sample), colnames(counts)))
+stopifnot(!anyNA(samples$group))
+stopifnot(nrow(samples) == ncol(counts))
+
 # Show group distribution
 table(samples$group)
 ```
@@ -98,7 +104,7 @@ table(samples$group)
 
 ## Data Quality Checks
 
-We check whether the expression matrix and metadata have been imported correctly and matched with each other.
+We check whether the expression matrix and metadata have been imported correctly and matched with each other. The checks below stop the analysis if sample matching or group information is incomplete.
 
 
 ``` r
@@ -113,6 +119,15 @@ all(colnames(counts) == samples$sample)
 ``` r
 # Check missing group information
 sum(is.na(samples$group))
+```
+
+```
+## [1] 0
+```
+
+``` r
+# Check for duplicated sample identifiers
+anyDuplicated(samples$sample)
 ```
 
 ```
@@ -364,14 +379,14 @@ The model achieved an accuracy of 93.75% and an AUC of 0.9792 on the test set. T
 
 Although the accuracy was high, it was not statistically significantly higher than the No Information Rate of 75% (p = 0.06348). This means that, based on this test set, there is insufficient statistical evidence to conclude that the accuracy is higher than that of a model that always predicts the most common class.
 
-The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a test set from the same dataset as the training data. Therefore, no independent external validation was performed.
+The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a random test split from the same GEO dataset as the training data. Samples may share study-specific characteristics, such as recruitment, sample handling and sequencing procedures. Therefore, this split does not establish that the model generalises to a different hospital, cohort or technical platform, and no independent external validation was performed.
 
-During preprocessing, genes were selected based on the training set. TMM normalization was subsequently performed on all samples, without using the group labels. Consequently, the normalization was not fully independent of the test set. This is a limitation when interpreting the model's performance.
+During preprocessing, genes were selected based on the training set. TMM normalisation factors were calculated for all samples, using a training sample as the reference and without using the group labels. Although this step is not supervised by the outcome, the test samples contribute to estimating their own normalisation factors. The test set is therefore not completely isolated from preprocessing. A stricter prospective workflow would define and document a training-derived normalisation strategy and apply it to future samples without using information from the evaluation cohort.
 
-In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure indicates which genes were important for the predictions made by the Random Forest model. However, this does not automatically mean that these genes are specific biomarkers for COVID-19. Further research is needed to determine their biological relevance.
+In addition, the ten most important genes were selected based on Mean Decrease Gini. This measure describes how useful features were for the fitted Random Forest model; it does not establish a causal relationship or prove that the genes are specific biomarkers for COVID-19. Feature importance can also be unstable when predictors are correlated. The selected genes should therefore be treated as exploratory candidates that require biological interpretation and validation in independent data.
 
 ## Conclusion
 
 The Random Forest model was able to distinguish COVID-19 patients from healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75%, a sensitivity of 100%, a specificity of 75%, and an AUC of 0.9792.
 
-These results indicate good classification performance within the dataset used. However, due to the limited size of the test set, the uncertainty surrounding specificity, and the absence of external validation, it cannot yet be concluded that the model can be reliably applied to new, independent patient groups. This study therefore demonstrates that Random Forest may be a promising method for classifying COVID-19 based on gene expression profiles.
+These results indicate good classification performance within this dataset. However, the small test set, uncertainty around specificity, possible study-specific effects and the absence of external validation mean that it cannot yet be concluded that the model will perform reliably in new patient groups. The findings should be regarded as a proof of concept rather than a clinically validated diagnostic model. Independent validation and a preprocessing workflow that keeps the evaluation cohort separate are required before considering clinical application.

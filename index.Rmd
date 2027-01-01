@@ -9,11 +9,11 @@ link-citations: true
 
 # Welcome! {-}
 
-Welcome to my **Data Science for Biology 2 portfolio**.
+Welcome to my **Data Science for Biology 2** portfolio.
 
 ![](images/welcome_picture.png){width=75%}
 
-This portfolio brings together the assignments and projects I completed during DSFB2 and documents my development in biological data analysis, programming and reproducible research. It covers the organisation and management of data and code, version control with Git and GitHub, relational databases and SQL, the development of reusable R functions and packages, parameterized R Markdown reporting, and the principles of reproducible science. It also presents a machine-learning project, my CV and future career plan, and a Projecticum in which an Excel-based health technology assessment model for AI in radiology was translated into an R-based solution with an interactive Shiny dashboard. Together, these projects demonstrate how computational methods can be applied to biological and biomedical questions. My broader interests lie in bioinformatics and computational biology, particularly the use of data science and machine learning to analyse molecular and biomedical datasets.
+This portfolio showcases my learning journey throughout the DSFB2 course, highlighting the development of my skills in biological data analysis, programming and bioinformatics. It brings together the assignments, projects and practical work I have completed during the course, reflecting both my progress and the knowledge I have gained.
 
 ---
 

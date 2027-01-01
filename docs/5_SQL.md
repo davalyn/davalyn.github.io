@@ -105,10 +105,28 @@ write_csv(gapminder_tidy, "data/gapminder.csv")
 
 The three CSV files were imported into the PostgreSQL database `workflowsdb` using DBeaver. Each dataset was stored in a separate table: `dengue_yearly`, `flu_yearly` and `gapminder`.
 
-We used SQL queries to inspect the tables and combine the datasets using `INNER JOIN`, matching records based on the shared `country` and `year` variables.
+Before joining, the key columns should be checked for duplicate country-year combinations. Duplicate keys can cause a many-to-many join and multiply rows, which would distort the resulting dataset. The following query can be run for each of the three tables; a correct one-row-per-country-year table should return no records.
 
 ```sql
-SELECT *
+-- Check whether a table contains duplicate country-year keys
+SELECT country, year, COUNT(*) AS number_of_rows
+FROM dengue_yearly
+GROUP BY country, year
+HAVING COUNT(*) > 1;
+```
+
+The same check can be repeated for `flu_yearly` and `gapminder`. After checking the keys, the tables can be combined using an `INNER JOIN` on both `country` and `year`.
+
+```sql
+SELECT
+    dengue.country,
+    dengue.year,
+    dengue.dengue,
+    flu.flu,
+    gapminder.life_expectancy,
+    gapminder.population,
+    gapminder.gdp,
+    gapminder.continent
 FROM dengue_yearly AS dengue
 INNER JOIN flu_yearly AS flu
     ON dengue.country = flu.country
@@ -149,6 +167,8 @@ ggplot(joined_data, aes(x = year, y = flu, color = country)) +
 
 ## Conclusion
 
-The datasets were successfully combined using PostgreSQL and imported into R for visualization. The line graphs show how dengue and flu values change over time across the selected countries.
+The datasets were combined using PostgreSQL and the joined result was imported into R for visualisation. The line graphs show how the yearly dengue and flu values change over time across the selected countries.
 
-This assignment helped me gain experience with importing, manipulating and combining datasets using SQL and R. I also learned how to use the joined data to create visualizations.
+An `INNER JOIN` retains only country-year combinations present in all three tables. It therefore excludes unmatched records. Checking that each table has unique country-year keys is important to avoid unintentionally multiplying rows during the join. In addition, summarising weekly observations as yearly averages makes the datasets compatible with Gapminder, but it removes seasonal and within-year variation. The resulting graphs are descriptive and do not establish a causal relationship between dengue, flu and the Gapminder indicators.
+
+This assignment helped me gain experience with importing, tidying, aggregating and combining datasets using R and PostgreSQL. I also learned why join keys and the level of temporal aggregation need to be considered when interpreting the results.

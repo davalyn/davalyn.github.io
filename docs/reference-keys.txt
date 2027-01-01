@@ -74,3 +74,7 @@ parameterized-report
 results
 reflection-1
 machine-learning-for-covid-19-classification
+about-this-portfolio
+bulk-rna-seq-analysis-of-liver-and-kidney-tissue
+projecticum-ai-in-radiology
+reflection-2
