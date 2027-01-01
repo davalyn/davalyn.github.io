@@ -1,10 +1,8 @@
 # CV
 
-**Alan Davliatov | Junior Data Scientist**
+**Alan Davliatov | Life Sciences Student · Data Science**
 
 📧 alandavliatov@icloud.com 
-
-📱 + 31 6 827 877 39 
 
 💻 [github.com/davalyn](https://github.com/davalyn) 
 
@@ -54,6 +52,18 @@ Obtained the propaedeutic certificate (60 ECTS).
 
 ## Projects & Research
 
+### Machine Learning Classification of COVID-19 Using Whole-Blood Gene Expression
+
+Applied a Random Forest classifier to public whole-blood RNA-seq data to distinguish COVID-19 patients from healthy controls.
+
+**Methods & Tools:** R · edgeR · Random Forest · caret · pROC · GEO
+
+- Matched GEO sample metadata with the gene-expression count matrix and performed data-quality checks.
+- Used a stratified 80/20 train/test split, training-set gene filtering and TMM normalisation.
+- Evaluated classification using a confusion matrix, sensitivity, specificity, balanced accuracy and ROC/AUC.
+- Achieved an AUC of 0.9792 on the held-out split; the small test set and absence of external validation limit generalisation.
+- Presented the full workflow and limitations in the [portfolio chapter](machine-learning-for-covid-19-classification.html).
+
 ### Bulk RNA-seq Analysis of Liver and Kidney Tissue
 
 Analysed bulk RNA-seq data to investigate differences in gene expression between liver and kidney tissue.
@@ -91,6 +101,8 @@ Developed a custom R package containing at least four self-written and reusable 
 - Developed a vignette containing instructions and examples explaining how to use the package.
 - Published the package on GitHub, making it installable using `devtools::install_github()`.
 - Used Git and GitHub for version control and package sharing.
+- Published the package with installation instructions in the [cleanDataTools GitHub repository](https://github.com/davalyn/cleanDataTools).
+- Summarised the package structure and development process in the [portfolio chapter](r-package.html).
 
 ### Healthcare Technology Assessment Model for AI in Radiology
 
@@ -101,8 +113,9 @@ Collaborated on converting an existing Excel-based Health Technology Assessment 
 - Translated the model's calculations into R code using R Markdown to improve transparency and reproducibility.
 - Developed an R Shiny dashboard allowing users to adjust input parameters and explore the estimated costs and benefits of implementing AI in radiology.
 - Implemented model outputs covering development, implementation and maintenance costs, as well as expected time and cost savings.
-- Verified and validated the R model and Shiny application by comparing their results with the original Excel model.
+- Contributed to checking the consistency of the R model's calculations against the original Excel model.
 - Used GitHub and Agile/Scrum practices for collaborative project development.
+- See the [portfolio chapter on the radiology HTA project](projecticum-ai-in-radiology.html) for the project context.
 
 ---
 
@@ -134,13 +147,13 @@ Albert Heijn, Nieuwegein, Netherlands | June 2025–Present
 
 ## Future Career Plan
 
-### Where would you like to work in 1 or 2 years? What would your dream job look like?
+### Career direction
 
 My goal is to work in the biomedical or life sciences sector as a bioinformatics specialist, computational biologist or data scientist working with biological data. I am particularly interested in applying data science and machine-learning methods to molecular datasets, such as bulk and single-cell RNA-sequencing data.
 
 In my ideal role, I would combine biological understanding with computational analysis: processing complex datasets, developing and evaluating analytical models, interpreting the biological meaning of the results and communicating findings to researchers and multidisciplinary teams. I am interested in an industry or applied-research environment rather than pursuing a purely academic research career.
 
-### How prepared are you to start working towards your dream job? What skills do you already have?
+### Current skills and preparation
 
 Through my Life Sciences degree and Data Science specialisation, I have developed a foundation in programming, statistics and the analysis and interpretation of biological data. I have used R and RStudio for data cleaning, visualisation, statistical analysis and RNA-seq workflows. My project experience includes differential gene-expression analysis, single-cell data processing, reproducible reporting and collaborative development of an R Shiny application.
 
@@ -155,7 +168,7 @@ In addition, I have experience with:
 
 These skills provide me with a solid foundation to further develop towards a career in data science.
 
-### Which skills would you still like or need to learn?
+### Further development
 
 The most important skills I would still like to develop are:
 

@@ -1,4 +1,4 @@
-# Projecticum: AI in radiology
+# Assessing the economic value of AI in radiology {#projecticum-ai-in-radiology}
 
 ## Introduction {-}
 

@@ -1,4 +1,4 @@
-# Reproducible Science
+# Reproducing analyses and evaluating scientific reproducibility {#reproducible-science}
 
 In this section, I demonstrate my understanding of reproducible science through two assignments. First, I reproduce a data analysis using *C. elegans* data. Second, I assess the reproducibility of a published scientific article and attempt to reproduce its R code.
 
@@ -45,20 +45,48 @@ head(data)
 
 ### Scatterplot of the raw data
 
-I create a scatterplot to visualise the relationship between chemical concentration and the measured response (`RawData`). Different colours represent the chemicals, while different shapes represent the experimental conditions. A pseudo-log transformation is used on the concentration axis so that zero-concentration controls can remain visible; a conventional log10 axis cannot display zero.
+I create scatterplots to visualise the relationship between chemical concentration and the measured response (`RawData`). The concentration column is stored as text and includes decimal commas in some rows, so I convert decimal commas to decimal points before parsing it. I also inspect the concentration units: because some chemicals are expressed in different units (for example, percentages and nanomolar concentrations), I use separate panels with independent x-axis scales rather than plotting unlike units on one common axis. A pseudo-log transformation keeps zero-concentration controls visible.
 
 
 ``` r
-data$compConcentration <- as.numeric(data$compConcentration)
+concentration_text <- trimws(as.character(data$compConcentration))
+concentration_text[is.na(data$compConcentration) | concentration_text == ""] <- NA_character_
+concentration_text <- gsub(",", ".", concentration_text, fixed = TRUE)
 
+concentration_numeric <- suppressWarnings(as.numeric(concentration_text))
+conversion_failed <- !is.na(concentration_text) & is.na(concentration_numeric)
+
+if (any(conversion_failed)) {
+  stop("Some non-missing concentration values could not be converted to numeric.")
+}
+
+data$compConcentration <- concentration_numeric
+
+# Check which units are present before plotting
+table(data$compUnit, useNA = "ifany")
+```
+
+```
+## 
+##  nM pct 
+## 270  90
+```
+
+``` r
 ggplot(data, aes(
   x = compConcentration, y = RawData,
   colour = compName, shape = expType)) +
-  geom_point(position = position_jitter(width = 0.1, height = 0.5), alpha = 0.7) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(vars(compName, compUnit), scales = "free_x") +
   scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
-  labs(x = "Concentration (pseudo-log scale)", y = "RawData",
-       colour = "Chemical", shape = "Experiment type") +
+  labs(x = "Concentration (unit shown in each panel; pseudo-log scale)",
+       y = "RawData", colour = "Chemical", shape = "Experiment type") +
   theme_bw()
+```
+
+```
+## Warning: Removed 5 rows containing missing values or values outside the scale range
+## (`geom_point()`).
 ```
 
 <img src="4_Reproducible_science_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" />
@@ -85,17 +113,23 @@ mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
 
 ### Scatterplot of the normalised data
 
-I create a second scatterplot to visualise the normalised measurements. The same pseudo-log transformation is used so that zero-concentration controls are not silently omitted.
+I create a second scatterplot to visualise the normalised measurements. The same unit-specific panels and pseudo-log transformation are used for the normalised measurements.
 
 
 ``` r
 ggplot(data, aes(x = compConcentration, y = normalised,
                  colour = compName, shape = expType)) +
-  geom_point(position = position_jitter(width = 0.1, height = 0.01), alpha = 0.7) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(vars(compName, compUnit), scales = "free_x") +
   scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 0.1)) +
-  labs(x = "Concentration (pseudo-log scale)", y = "Normalised RawData",
-       colour = "Chemical", shape = "Experiment type") +
+  labs(x = "Concentration (unit shown in each panel; pseudo-log scale)",
+       y = "Normalised RawData", colour = "Chemical", shape = "Experiment type") +
   theme_bw()
+```
+
+```
+## Warning: Removed 5 rows containing missing values or values outside the scale range
+## (`geom_point()`).
 ```
 
 <img src="4_Reproducible_science_files/figure-html/unnamed-chunk-5-1.png" alt="" width="672" />
@@ -104,9 +138,35 @@ ggplot(data, aes(x = compConcentration, y = normalised,
 
 - The negative control in this experiment is S-medium without added chemicals. This serves as a baseline to measure normal reproduction. The positive control is ethanol and is used to check whether the experiment can detect a particular effect.
 
-- The negative control represents the normal situation. The positive control demonstrates whether the experiment can detect an effect. The vehicle control checks whether the solvent itself influences the results.
+The negative control provides the baseline, the positive control checks whether the assay can detect an effect, and the vehicle control helps identify an effect caused by the solvent itself. Normalising against the negative control sets its mean response to 1; it does not remove a possible solvent effect. I therefore summarise the available control groups separately after normalisation.
 
-- Normalisation ensures that the mean of the negative control equals 1. This allows all other measurements to be compared fairly with the normal situation.
+
+``` r
+control_data <- data[!is.na(data$expType) & data$expType != "experiment", ]
+
+control_summary <- do.call(rbind, lapply(
+  split(control_data, control_data$expType),
+  function(group_data) {
+    data.frame(
+      expType = group_data$expType[1],
+      n = sum(!is.na(group_data$RawData)),
+      mean_raw = mean(group_data$RawData, na.rm = TRUE),
+      mean_normalised = mean(group_data$normalised, na.rm = TRUE)
+    )
+  }
+))
+
+control_summary
+```
+
+```
+##                         expType  n mean_raw mean_normalised
+## controlNegative controlNegative 30 85.90000       1.0000000
+## controlPositive controlPositive 30 49.40000       0.5750873
+## controlVehicleA controlVehicleA 30 91.83333       1.0690726
+```
+
+This is a descriptive comparison of the control measurements, not a statistical test. It makes the vehicle-control measurements visible alongside the other controls rather than treating normalisation as a substitute for checking them.
 
 ### Plan for further research: dose-response analysis
 

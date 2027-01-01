@@ -1,8 +1,8 @@
-# SQL
+# Combining disease-trend estimates with country-level data using SQL {#sql}
 
 ## Loading the datasets
 
-We load the dengue and flu datasets from local CSV files. The Gapminder dataset is loaded from the dslabs package.
+I combine two historical Google disease-trend datasets with country-level indicators from Gapminder. The Google Flu Trends and Google Dengue Trends files contain weekly activity estimates derived from search-query patterns; these values are not counts of laboratory-confirmed infections or official disease incidence [@copeland2013]. Their annual means should therefore be interpreted as averages of search-based activity estimates, not as the number of cases.
 
 
 ``` r
@@ -16,7 +16,7 @@ gapminder_data <- gapminder
 
 ## Checking and making the datasets tidy
 
-The dengue and flu datasets are initially stored in wide format, with each country represented by a separate column. We transform these datasets into long format using `pivot_longer()`.
+The dengue and flu datasets are initially stored in wide format, with each country represented by a separate column. I transform these datasets into long format using `pivot_longer()`.
 
 
 ``` r
@@ -117,6 +117,21 @@ HAVING COUNT(*) > 1;
 
 The same check can be repeated for `flu_yearly` and `gapminder`. After checking the keys, the tables can be combined using an `INNER JOIN` on both `country` and `year`.
 
+I can also check the expected size of the result directly in PostgreSQL:
+
+```sql
+SELECT COUNT(*) AS number_of_joined_rows
+FROM dengue_yearly AS dengue
+INNER JOIN flu_yearly AS flu
+    ON dengue.country = flu.country
+    AND dengue.year = flu.year
+INNER JOIN gapminder AS gapminder
+    ON dengue.country = gapminder.country
+    AND dengue.year = gapminder.year;
+```
+
+The exported CSV contains 56 rows, corresponding to four shared countries across 14 years (2002–2015).
+
 ```sql
 SELECT
     dengue.country,
@@ -124,9 +139,9 @@ SELECT
     dengue.dengue,
     flu.flu,
     gapminder.life_expectancy,
+    gapminder.fertility,
     gapminder.population,
-    gapminder.gdp,
-    gapminder.continent
+    gapminder.gdp
 FROM dengue_yearly AS dengue
 INNER JOIN flu_yearly AS flu
     ON dengue.country = flu.country
@@ -138,17 +153,25 @@ INNER JOIN gapminder AS gapminder
 
 ## Visualizing the joined data
 
-We load the joined dataset exported from PostgreSQL as a CSV file and visualize the yearly dengue and flu data for the four countries. Two separate line graphs are created to show how dengue and flu values change over time.
+The joined result exported from PostgreSQL is saved as `data/joined_data.csv`. The file contains 56 country-year rows: four countries across 14 years (2002–2015). I load this exported result into R and visualise the two Google activity estimates separately.
 
 
 ``` r
 joined_data <- read_csv("data/joined_data.csv")
 
+nrow(joined_data)
+```
+
+```
+## [1] 56
+```
+
+``` r
 # Dengue
 ggplot(joined_data, aes(x = year, y = dengue, color = country)) +
   geom_line() +
   geom_point() +
-  labs(title = "Dengue over time", x = "Year", y = "Average dengue") +
+  labs(title = "Google Dengue Trends activity estimate", x = "Year", y = "Mean weekly activity estimate") +
   theme_minimal()
 ```
 
@@ -159,15 +182,29 @@ ggplot(joined_data, aes(x = year, y = dengue, color = country)) +
 ggplot(joined_data, aes(x = year, y = flu, color = country)) +
   geom_line() +
   geom_point() +
-  labs(title = "Flu over time", x = "Year", y = "Average flu") +
+  labs(title = "Google Flu Trends activity estimate", x = "Year", y = "Mean weekly activity estimate") +
   theme_minimal()
 ```
 
 <img src="5_SQL_files/figure-html/visualize_dat-2.png" alt="" width="672" />
 
+``` r
+# Exploratory comparison with a Gapminder indicator
+ggplot(joined_data, aes(x = life_expectancy, y = dengue, colour = country)) +
+  geom_point(size = 2) +
+  labs(
+    title = "Dengue-search activity estimate and life expectancy",
+    x = "Life expectancy (years)",
+    y = "Annual mean Google Dengue Trends estimate"
+  ) +
+  theme_minimal()
+```
+
+<img src="5_SQL_files/figure-html/visualize_dat-3.png" alt="" width="672" />
+
 ## Conclusion
 
-The datasets were combined using PostgreSQL and the joined result was imported into R for visualisation. The line graphs show how the yearly dengue and flu values change over time across the selected countries.
+The datasets were combined using PostgreSQL and the exported result was imported into R for visualisation. The 56 rows represent the four countries and 14 years shared by all three datasets. The line graphs show annual averages of the weekly Google activity estimates, not annual counts of dengue or influenza cases. The additional scatterplot uses a Gapminder indicator from the joined table to illustrate that the combined dataset can also be explored across variables. It is descriptive only and does not imply that life expectancy causes, predicts or measures dengue activity.
 
 An `INNER JOIN` retains only country-year combinations present in all three tables. It therefore excludes unmatched records. Checking that each table has unique country-year keys is important to avoid unintentionally multiplying rows during the join. In addition, summarising weekly observations as yearly averages makes the datasets compatible with Gapminder, but it removes seasonal and within-year variation. The resulting graphs are descriptive and do not establish a causal relationship between dengue, flu and the Gapminder indicators.
 

@@ -1,12 +1,12 @@
-# R Package
+# Building and sharing the cleanDataTools R package {#r-package}
 
 ## Introduction
 
-For this assignment, I developed my own R package: **cleanDataTools**. The goal of this assignment was to learn how to create an R package and make it available to others through GitHub.
+I developed the R package **cleanDataTools** to bring simple, reusable data-checking and cleaning functions together and make them available through GitHub.
 
 I chose to develop a package containing simple functions for checking and cleaning datasets. Before starting an analysis, it is useful to assess the quality of a dataset. Missing values and duplicate observations, for example, can affect subsequent analyses and their results.
 
-With cleanDataTools, I aim to bring several commonly used data-cleaning operations together in one reusable package.
+With cleanDataTools, I bring several commonly used data-cleaning operations together in one reusable package.
 
 ## Functions
 
@@ -16,10 +16,10 @@ My package contains four self-written functions. Each function is stored in a se
 |---|---|
 | `count_missing()` | Counts the number of missing values (`NA`) in each column. |
 | `remove_missing()` | Removes rows containing one or more missing values. |
-| `count_duplicates()` | Counts the number of duplicate rows in a dataset. |
+| `count_duplicates()` | Counts the number of duplicated rows, excluding the first occurrence of each row. |
 | `remove_duplicates()` | Removes duplicate rows while keeping the first occurrence. |
 
-Together, these functions provide a small set of reusable operations for inspecting and cleaning tabular data before further analysis.
+Together, these functions provide a small set of reusable operations for inspecting and cleaning tabular data before further analysis. The functions are intentionally small wrappers around base R operations. They expect a data frame and do not yet provide extensive input validation or configurable handling of missing values; these are limitations I would address before using the package in a larger production workflow.
 
 ## Package structure
 
@@ -46,13 +46,13 @@ I then used the `devtools::document()` command to generate the documentation fil
 
 ## Testing
 
-To check whether my functions work correctly, I wrote a test for each function using `testthat`. The tests check, among other things, whether missing values are counted correctly, duplicate rows are removed and the correct number of duplicate rows is reported.
+To check whether my functions work correctly, I wrote a test for each function using `testthat`. The tests check whether missing values are counted correctly, duplicate rows are removed and the correct number of duplicate rows is reported.
 
-When running `devtools::test()`, all four tests passed.
+The original four function tests passed in my recorded test run. During a later review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a fifth regression test for a one-column data frame. The new test still needs to be executed, so the existing screenshot only documents the original four passing tests.
 
 ![](images/passing_tests.png){ width=50% }
 
-These tests provide evidence that the functions behave as expected for the cases covered by the test suite. They do not prove that every possible input or edge case is handled correctly.
+The tests provide evidence that the functions behave as expected for the cases they cover. They do not prove that every possible input or edge case is handled correctly. In particular, the package could be extended with tests for empty data frames, columns without names and datasets without missing or duplicated values.
 
 ## Vignette
 
@@ -80,11 +80,11 @@ After installation, the package can be loaded using:
 library(cleanDataTools)
 ```
 
-I tested the installation myself and then ran all four functions again. All functions produced the expected results.
+In my original installation check, I ran all four functions and they produced the expected results. The subsequent one-column bug fix and additional regression test are newer changes; they still need to be tested in the updated package.
 
 ![](images/repo_overview.png){ width=100% }
 
-**GitHub-repository:** [cleanDataTools](https://github.com/davalyn/cleanDataTools)
+**GitHub repository:** [cleanDataTools](https://github.com/davalyn/cleanDataTools) · [Package README](https://github.com/davalyn/cleanDataTools#readme)
 
 ## Reflection
 
@@ -92,6 +92,6 @@ During this assignment, I learned how an R package is structured and which compo
 
 Working with separate function files, roxygen2 documentation and automated tests was particularly educational. I also learned how GitHub can be used to share code and how a package can be installed directly from a repository.
 
-An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests also make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the four passing tests only cover the cases I implemented.
+An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the four passing tests only cover the basic cases I implemented.
 
-In the future, I can further expand cleanDataTools by adding additional data-cleaning functions and tests for more edge cases. This would make the package more useful for future data analyses.
+In the future, I can further expand cleanDataTools by adding additional data-cleaning functions and tests for more edge cases. This would make the package more robust and useful for future data analyses.

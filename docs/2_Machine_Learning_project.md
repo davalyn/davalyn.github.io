@@ -1,12 +1,12 @@
-# Machine Learning for COVID-19 classification
+# Classifying COVID-19 using whole-blood gene expression data {#machine-learning-for-covid-19-classification}
 
-<h4>Which new skill do you want to learn and why?</h4>
+## Learning objective
 
-I want to learn how to apply machine learning to biological data using R. I already have experience with R and RNA-seq data analysis, but machine learning is a new skill for me. Since I want to further develop my skills in bioinformatics and computational biology, I would like to learn how algorithms can recognise patterns and make predictions.
+This project develops my ability to apply machine-learning methods to biological data using R. Building on my experience with R and RNA-seq analysis, I focused on how a supervised algorithm can identify patterns in gene-expression profiles and use them to classify samples.
 
-<h4>How are you going to learn this skill and what is your plan?</h4>
+## Learning approach
 
-With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The final workflow below documents the methods that were actually used.
+With 32 hours available for this project, my initial plan was as follows. During implementation, I used `caret` for the train/test split and `randomForest` to fit the model. The initial plan included comparing different models. In the final analysis, I trained one Random Forest model. The evaluation therefore describes this model's performance; it does not show that it is better than alternative algorithms.
 
 | Activity | Time |
 |---|---:|
@@ -15,23 +15,23 @@ With 32 hours available for this project, my initial plan was as follows. During
 | Finding and exploring a dataset | 3 hours |
 | Data preprocessing | 5 hours |
 | Applying Random Forest | 6 hours |
-| Evaluating and comparing models | 5 hours |
+| Evaluating model performance and interpreting results | 5 hours |
 | Reporting the results | 4 hours |
 | **Total** | **32 hours** |
 
-<h4>How are you going to demonstrate that you have mastered this skill?</h4>
+## Applied machine-learning analysis
 
-I want to use a publicly available gene expression dataset to answer the following research question:
+I used the publicly available GEO dataset GSE152641 to address the following research question:
 
-*"Can machine learning algorithms distinguish between healthy and COVID-19-affected tissue based on gene expression data?"*
+*"Can a Random Forest model distinguish between COVID-19 patients and healthy controls using whole-blood gene-expression data?"*
 
-The final product will be a self-written R Markdown document in which I present the code, data processing, visualisations, results and conclusions. This will demonstrate that I can independently process a dataset, apply machine learning and correctly interpret the results.
+The analysis is documented in this R Markdown chapter, including the code, data processing, visualisations, model evaluation and interpretation. It demonstrates how I processed a biological dataset, applied a classifier and critically assessed its performance.
 
 
 
 ## Importing Packages and Data
 
-In this step, we load the required packages and import the gene expression data from GEO dataset GSE152641.
+In this step, I load the required packages and import gene-expression data from GEO dataset [GSE152641](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152641). The study profiled whole-blood RNA from 62 patients with COVID-19 and 24 healthy controls [@gse152641].
 
 
 ``` r
@@ -147,7 +147,7 @@ table(samples$group)
 
 ## Data Filtering and Normalisation
 
-We first split the data and filter genes exclusively based on the training set.
+I first split the samples and filter genes using only the training set. The GEO dataset contains whole-blood samples, so the classification concerns blood-based host-response profiles rather than different tissue types.
 
 
 ``` r
@@ -255,6 +255,8 @@ rf_model
 ## Healthy control       3              17        0.15
 ```
 
+The model was fitted with 500 trees. I did not tune this value systematically. The output reports 123 candidate variables per split (`mtry`), which is the Random Forest classification default of the square root of the 15,282 filtered genes (rounded down).
+
 ## Evaluating the Model on the Test Set
 
 We test how well the model can distinguish between COVID-19 patients and healthy controls using data it's never seen before.
@@ -297,6 +299,51 @@ confusionMatrix(predictions, y_test, positive = "COVID19")
 ##        'Positive' Class : COVID19         
 ## 
 ```
+
+As a simple baseline, I also compare the Random Forest with a majority-class classifier. This baseline always predicts the most common class in the training data.
+
+
+``` r
+baseline_class <- names(which.max(table(y_train)))
+baseline_predictions <- factor(
+  rep(baseline_class, length(y_test)),
+  levels = levels(y_test)
+)
+
+confusionMatrix(baseline_predictions, y_test, positive = "COVID19")
+```
+
+```
+## Confusion Matrix and Statistics
+## 
+##                  Reference
+## Prediction        COVID19 Healthy control
+##   COVID19              12               4
+##   Healthy control       0               0
+##                                           
+##                Accuracy : 0.75            
+##                  95% CI : (0.4762, 0.9273)
+##     No Information Rate : 0.75            
+##     P-Value [Acc > NIR] : 0.6302          
+##                                           
+##                   Kappa : 0               
+##                                           
+##  Mcnemar's Test P-Value : 0.1336          
+##                                           
+##             Sensitivity : 1.00            
+##             Specificity : 0.00            
+##          Pos Pred Value : 0.75            
+##          Neg Pred Value :   NA            
+##              Prevalence : 0.75            
+##          Detection Rate : 0.75            
+##    Detection Prevalence : 1.00            
+##       Balanced Accuracy : 0.50            
+##                                           
+##        'Positive' Class : COVID19         
+## 
+```
+
+The test set contains 12 COVID-19 samples and four healthy controls. The majority-class baseline therefore achieves 75% accuracy by predicting every sample as COVID-19, but its specificity is 0% and its balanced accuracy is 50%. The Random Forest performs better on this split, with 93.75% accuracy, 75% specificity and 87.5% balanced accuracy. The small test set still makes these estimates uncertain.
 
 ## Calculating the ROC Curve and AUC
 
@@ -358,6 +405,32 @@ top_genes$SYMBOL <- mapIds(org.Hs.eg.db,
                            keytype = "ENTREZID",
                            multiVals = "first")
 
+# Show the selected genes and their relative importance
+knitr::kable(
+  top_genes[, c("SYMBOL", "MeanDecreaseGini")],
+  digits = 2,
+  caption = "Ten genes with the highest Mean Decrease Gini in this fitted model"
+)
+```
+
+
+
+Table: (\#tab:gene_importance)Ten genes with the highest Mean Decrease Gini in this fitted model
+
+|       |SYMBOL  | MeanDecreaseGini|
+|:------|:-------|----------------:|
+|57326  |PBXIP1  |             0.43|
+|10721  |POLQ    |             0.41|
+|26519  |TIMM10  |             0.33|
+|8360   |H4C4    |             0.31|
+|1938   |EEF2    |             0.23|
+|340152 |ZC3H12D |             0.23|
+|27334  |P2RY10  |             0.23|
+|959    |CD40LG  |             0.21|
+|1975   |EIF4B   |             0.20|
+|7259   |TSPYL1  |             0.19|
+
+``` r
 # Plot top 10 most important genes
 ggplot(top_genes, aes(reorder(SYMBOL, MeanDecreaseGini), MeanDecreaseGini)) +
   geom_col() +
@@ -379,7 +452,7 @@ The model achieved an accuracy of 93.75% and an AUC of 0.9792 on the test set. T
 
 Although the accuracy was high, it was not statistically significantly higher than the No Information Rate of 75% (p = 0.06348). This means that, based on this test set, there is insufficient statistical evidence to conclude that the accuracy is higher than that of a model that always predicts the most common class.
 
-The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a random test split from the same GEO dataset as the training data. Samples may share study-specific characteristics, such as recruitment, sample handling and sequencing procedures. Therefore, this split does not establish that the model generalises to a different hospital, cohort or technical platform, and no independent external validation was performed.
+The results should be interpreted with caution due to the limited size of the test set. It consisted of only 16 samples, including 12 COVID-19 patients and four healthy controls. As a result, a single misclassified sample has a relatively large impact on the performance metrics. Specificity is particularly uncertain for this reason. Furthermore, the model was evaluated on a random test split from the same GEO dataset as the training data. Although gene filtering used training samples only, TMM normalisation was calculated using all samples, including the test samples. The test-set labels were not used, but the test expression distributions contributed to the normalisation factors; a stricter prospective workflow would estimate and apply preprocessing using training data only. Samples may share study-specific characteristics, such as recruitment, sample handling and sequencing procedures. Therefore, this split does not establish that the model generalises to a different hospital, cohort or technical platform, and no independent external validation was performed.
 
 During preprocessing, genes were selected based on the training set. TMM normalisation factors were calculated for all samples, using a training sample as the reference and without using the group labels. Although this step is not supervised by the outcome, the test samples contribute to estimating their own normalisation factors. The test set is therefore not completely isolated from preprocessing. A stricter prospective workflow would define and document a training-derived normalisation strategy and apply it to future samples without using information from the evaluation cohort.
 
@@ -390,3 +463,9 @@ In addition, the ten most important genes were selected based on Mean Decrease G
 The Random Forest model was able to distinguish COVID-19 patients from healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75%, a sensitivity of 100%, a specificity of 75%, and an AUC of 0.9792.
 
 These results indicate good classification performance within this dataset. However, the small test set, uncertainty around specificity, possible study-specific effects and the absence of external validation mean that it cannot yet be concluded that the model will perform reliably in new patient groups. The findings should be regarded as a proof of concept rather than a clinically validated diagnostic model. Independent validation and a preprocessing workflow that keeps the evaluation cohort separate are required before considering clinical application.
+
+## Reflection
+
+This project gave me practical experience with a supervised machine-learning workflow for high-dimensional biological data. I learned to define a prediction target, match GEO sample metadata to the count matrix, split the data, filter genes, normalise counts, fit a Random Forest and evaluate predictions using a confusion matrix and ROC/AUC analysis.
+
+An important lesson was that a high AUC does not by itself establish that a model is reliable or clinically useful. The holdout set contained only 16 samples and came from the same study as the training data. I would therefore treat this analysis as a proof of concept. A stronger follow-up would use an independent cohort, assess preprocessing without using the held-out samples and compare several algorithms using a consistent validation strategy.
