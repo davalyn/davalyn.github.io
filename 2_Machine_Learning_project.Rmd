@@ -1,4 +1,4 @@
-# Classifying COVID-19 using whole-blood gene expression data
+# Classifying COVID-19 using whole-blood gene expression data {#machine-learning-for-covid-19-classification}
 
 <h4>Which new skill do you want to learn and why?</h4>
 
