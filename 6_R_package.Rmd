@@ -57,7 +57,7 @@ R CMD check: Status: OK
 [ FAIL 0 | WARN 0 | SKIP 0 | PASS 6 ]
 ```
 
-The earlier local screenshot below shows the initial run of the four original tests. The later automated check also includes the one-column regression test. The complete check result is available in the [GitHub Actions workflow](https://github.com/davalyn/cleanDataTools/actions/runs/53206673719).
+The earlier local screenshot below shows the initial run of the four original tests. The later automated check also includes the one-column regression test. The complete check result is available in the [latest successful GitHub Actions workflow](https://github.com/davalyn/cleanDataTools/actions/runs/53207739532). This workflow also runs `devtools::install_github("davalyn/cleanDataTools")` from a clean GitHub Actions environment and verifies that the installed `remove_duplicates()` keeps a one-column data frame as a data frame; that installation smoke test passed.
 
 ![](images/passing_tests.png){ width=50% }
 
@@ -89,7 +89,7 @@ After installation, the package can be loaded using:
 library(cleanDataTools)
 ```
 
-In the original local installation check, I tested all four functions. The current source, including the one-column regression fix, has since passed package installation and `R CMD check` in GitHub Actions. As a final user-side check, the package can also be installed from a clean R session with the `devtools::install_github()` command shown above.
+In the original local installation check, I tested all four functions. The current source, including the one-column regression fix, has since passed package installation and `R CMD check` in GitHub Actions. The GitHub Actions workflow also verified installation from GitHub using `devtools::install_github()` and successfully loaded and exercised the installed package.
 
 ![](images/repo_overview.png){ width=100% }
 
