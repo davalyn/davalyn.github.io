@@ -97,7 +97,14 @@ mean(data$normalised[data$expType == "controlNegative"], na.rm = TRUE)
 I create a second set of scatterplots to visualise the normalised measurements. As above, the dose-response plot uses a log10 x-axis for positive concentrations, while zero-concentration controls are shown separately.
 
 ```{r}
-ggplot(positive_concentration, aes(
+positive_concentration_norm <- data[!is.na(data$compConcentration) &
+                                    data$compConcentration > 0, ]
+zero_controls_norm <- data[!is.na(data$compConcentration) &
+                             data$compConcentration == 0 &
+                             !is.na(data$expType) &
+                             data$expType != "experiment", ]
+
+ggplot(positive_concentration_norm, aes(
   x = compConcentration, y = normalised,
   colour = compName, shape = expType)) +
   geom_jitter(width = 0.08, height = 0, alpha = 0.7) +
@@ -108,7 +115,7 @@ ggplot(positive_concentration, aes(
   theme_bw()
 
 # Normalised zero-concentration controls
-ggplot(zero_controls, aes(
+ggplot(zero_controls_norm, aes(
   x = expType, y = normalised,
   colour = compName, shape = expType)) +
   geom_jitter(width = 0.15, height = 0, alpha = 0.7) +
