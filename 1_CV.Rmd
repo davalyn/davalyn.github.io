@@ -113,7 +113,7 @@ Collaborated on converting an existing Excel-based Health Technology Assessment 
 - Translated the model's calculations into R code using R Markdown to improve transparency and reproducibility.
 - Developed an R Shiny dashboard allowing users to adjust input parameters and explore the estimated costs and benefits of implementing AI in radiology.
 - Implemented model outputs covering development, implementation and maintenance costs, as well as expected time and cost savings.
-- Verified and validated the R model and Shiny application by comparing their results with the original Excel model.
+- Contributed to checking the consistency of the R model's calculations against the original Excel model.
 - Used GitHub and Agile/Scrum practices for collaborative project development.
 - See the [portfolio chapter on the radiology HTA project](projecticum-ai-in-radiology.html) for the project context.
 
