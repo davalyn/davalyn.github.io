@@ -1,4 +1,4 @@
-# Generating reusable COVID-19 reports with parameters {#parameterized-rmarkdown}
+# Parameterized RMarkdown
 
 In this section, I analyse the daily number of reported COVID-19 cases and COVID-19-related deaths in European countries using data from the European Centre for Disease Prevention and Control (ECDC).
 
