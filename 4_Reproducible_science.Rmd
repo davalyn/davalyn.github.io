@@ -1,4 +1,4 @@
-# Reproducible Science
+# Reproducing analyses and evaluating scientific reproducibility {#reproducible-science}
 
 In this section, I demonstrate my understanding of reproducible science through two assignments. First, I reproduce a data analysis using *C. elegans* data. Second, I assess the reproducibility of a published scientific article and attempt to reproduce its R code.
 
