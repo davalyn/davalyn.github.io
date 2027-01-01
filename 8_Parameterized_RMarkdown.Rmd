@@ -86,7 +86,7 @@ By supplying parameter values when rendering, I can generate reports for differe
 
 The parameterized report generates two graphs based on the selected country, year and months. The first graph displays the number of daily reported COVID-19 cases, and the second displays the number of daily reported COVID-19-related deaths. Both graphs use the `dateRep` variable on the x-axis to display observations in chronological order.
 
-The committed `render_report.R` script renders one configuration: Netherlands, 2021, January–March. A rendered example containing the two graphs is available in the [published HTML report](https://davalyn.github.io/COVID19_report.html). The YAML defaults in `COVID19_report.Rmd` are Netherlands, 2021, October–December. These are the two configurations documented in the repository; I do not claim additional test runs for other countries or periods.
+The committed `render_report.R` script renders one configuration: Netherlands, 2021, January–March, and copies the resulting HTML file to `docs/` so it is published with the portfolio. A rendered example containing the two graphs is available in the [published HTML report](https://davalyn.github.io/COVID19_report.html). The YAML defaults in `COVID19_report.Rmd` are Netherlands, 2021, October–December. These are the two configurations documented in the repository; I do not claim additional test runs for other countries or periods.
 
 ## Reflection
 
