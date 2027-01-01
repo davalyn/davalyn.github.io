@@ -7,7 +7,7 @@ This directory contains original input files and derived datasets used by the po
 | File | Role and provenance | Notes |
 |---|---|---|
 | `CE.LIQ.FLOW.062_Tidydata.xlsx` | Experimental *C. elegans* dataset used in the reproducible-science analysis. | The analysis reads the `expParameters` worksheet. Concentrations are stored with their units in `compUnit`; decimal commas are converted in the analysis code. |
-| `GSE152641_Inflammatix_COVID19_counts_entrez.csv.gz` | Gene-expression count matrix for GEO series [GSE152641](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152641). | The matrix contains 20,460 gene rows and 86 samples. The GEO metadata identifies 62 COVID-19 samples and 24 healthy controls. The study describes whole-blood RNA sequencing. |
+| `GSE152641_Inflammatix_COVID19_counts_entrez.csv.gz` | Gene-expression count matrix for GEO series [GSE152641](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152641). | The GEO record identifies 86 whole-blood samples: 62 COVID-19 patients and 24 healthy controls. The study describes whole-blood RNA sequencing. |
 | `GSE152641_family.soft` | Sample and study metadata downloaded from GEO series GSE152641. | Used to match count-matrix columns with sample names and disease groups. |
 | `dengue_data.csv` | Historical weekly Google Dengue Trends activity estimates. | These are search-based activity estimates, not official counts of dengue cases. |
 | `flu_data.csv` | Historical weekly Google Flu Trends activity estimates. | These are search-based activity estimates, not official counts of influenza cases. |
