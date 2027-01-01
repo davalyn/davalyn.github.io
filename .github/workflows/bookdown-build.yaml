@@ -22,3 +22,5 @@ jobs:
           extra-packages: any::bookdown, any::fs, any::readxl, any::tidyverse, any::dslabs, any::randomForest, any::caret, any::pROC, bioc::edgeR, bioc::AnnotationDbi, bioc::org.Hs.eg.db
       - name: Render Bookdown portfolio
         run: Rscript -e 'bookdown::render_book("index.Rmd")'
+      - name: Render parameterized COVID-19 report
+        run: Rscript -e 'source("render_report.R")'
