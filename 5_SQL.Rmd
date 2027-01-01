@@ -1,4 +1,4 @@
-# Combining disease-trend estimates with country-level data using SQL
+# Combining disease-trend estimates with country-level data using SQL {#sql}
 
 ## Loading the datasets
 
