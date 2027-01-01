@@ -1,4 +1,4 @@
-# Classifying COVID-19 using whole-blood gene expression data {#machine-learning-for-covid-19-classification}
+# Machine Learning for COVID-19 classification
 
 ## Learning objective
 
