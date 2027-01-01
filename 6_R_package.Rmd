@@ -89,7 +89,7 @@ After installation, the package can be loaded using:
 library(cleanDataTools)
 ```
 
-In my original installation check, I ran all four functions and they produced the expected results. The subsequent one-column bug fix and additional regression test are newer changes; they still need to be tested in the updated package.
+In the original local installation check, I tested all four functions. The current source, including the one-column regression fix, has since passed package installation and `R CMD check` in GitHub Actions. As a final user-side check, the package can also be installed from a clean R session with the `devtools::install_github()` command shown above.
 
 ![](images/repo_overview.png){ width=100% }
 
@@ -101,6 +101,6 @@ During this assignment, I learned how an R package is structured and which compo
 
 Working with separate function files, roxygen2 documentation and automated tests was particularly educational. I also learned how GitHub can be used to share code and how a package can be installed directly from a repository.
 
-An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the four passing tests only cover the basic cases I implemented.
+An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the current test suite covers the four functions and the one-column regression case, but it does not cover every possible input.
 
 In the future, I can further expand cleanDataTools by adding additional data-cleaning functions and tests for more edge cases. This would make the package more robust and useful for future data analyses.
