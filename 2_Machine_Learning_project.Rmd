@@ -180,6 +180,20 @@ predictions <- predict(rf_model, newdata = x_test)
 confusionMatrix(predictions, y_test, positive = "COVID19")
 ```
 
+As a simple baseline, I also compare the Random Forest with a majority-class classifier. This baseline always predicts the most common class in the training data.
+
+```{r baseline_model}
+baseline_class <- names(which.max(table(y_train)))
+baseline_predictions <- factor(
+  rep(baseline_class, length(y_test)),
+  levels = levels(y_test)
+)
+
+confusionMatrix(baseline_predictions, y_test, positive = "COVID19")
+```
+
+The test set contains 12 COVID-19 samples and four healthy controls. The majority-class baseline therefore achieves 75% accuracy by predicting every sample as COVID-19, but its specificity is 0% and its balanced accuracy is 50%. The Random Forest performs better on this split, with 93.75% accuracy, 75% specificity and 87.5% balanced accuracy. The small test set still makes these estimates uncertain.
+
 ## Calculating the ROC Curve and AUC
 
 We evaluate the model's ability to distinguish between the groups using the ROC curve and AUC.
@@ -253,3 +267,9 @@ In addition, the ten most important genes were selected based on Mean Decrease G
 The Random Forest model was able to distinguish COVID-19 patients from healthy controls based on bulk RNA-seq gene expression data. The model achieved an accuracy of 93.75%, a sensitivity of 100%, a specificity of 75%, and an AUC of 0.9792.
 
 These results indicate good classification performance within this dataset. However, the small test set, uncertainty around specificity, possible study-specific effects and the absence of external validation mean that it cannot yet be concluded that the model will perform reliably in new patient groups. The findings should be regarded as a proof of concept rather than a clinically validated diagnostic model. Independent validation and a preprocessing workflow that keeps the evaluation cohort separate are required before considering clinical application.
+
+## Reflection
+
+This project gave me practical experience with a supervised machine-learning workflow for high-dimensional biological data. I learned to define a prediction target, match GEO sample metadata to the count matrix, split the data, filter genes, normalise counts, fit a Random Forest and evaluate predictions using a confusion matrix and ROC/AUC analysis.
+
+An important lesson was that a high AUC does not by itself establish that a model is reliable or clinically useful. The holdout set contained only 16 samples and came from the same study as the training data. I would therefore treat this analysis as a proof of concept. A stronger follow-up would use an independent cohort, assess preprocessing without using the held-out samples and compare several algorithms using a consistent validation strategy.
