@@ -48,7 +48,16 @@ I then used the `devtools::document()` command to generate the documentation fil
 
 To check whether my functions work correctly, I wrote a test for each function using `testthat`. The tests check whether missing values are counted correctly, duplicate rows are removed and the correct number of duplicate rows is reported.
 
-The original four function tests passed in my recorded test run. During a later review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a fifth regression test for a one-column data frame. The new test still needs to be executed, so the existing screenshot only documents the original four passing tests.
+During review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a regression test to ensure that the result remains a data frame.
+
+I then ran the full package check with GitHub Actions using `R CMD check`. The package was installed, the R files passed syntax checking and the test suite completed successfully. The check reported `Status: OK`, with six passing test expectations and no failures, warnings or skipped tests:
+
+```text
+R CMD check: Status: OK
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 6 ]
+```
+
+The earlier local screenshot below shows the initial run of the four original tests. The later automated check also includes the one-column regression test. The complete check result is available in the [GitHub Actions workflow](https://github.com/davalyn/cleanDataTools/actions/runs/53206673719).
 
 ![](images/passing_tests.png){ width=50% }
 
