@@ -6,11 +6,11 @@ The aim was to make project files easier to locate and understand by using a cle
 
 ## RNA-seq DAUR2
 
-For this assignment, I applied the Guerrilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2 module. I created a structured folder hierarchy on my laptop to organise the different files, including FASTQ, BAM and count files. I also created a README file describing the contents and organisation of the folders.
+For this assignment, I applied the Guerrilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2 module. I created a structured folder hierarchy on my laptop to keep the files for the RNA-seq workflow organised. I also created a README file describing the contents and organisation of the folders.
 
 ### Folder structure
 
-The folder structure was inspected using the `dir_tree()` function from the `fs` package. This provides a compact overview of the directories and files in the project.
+The folder structure was inspected using the `dir_tree()` function from the `fs` package. This provides a compact overview of the directories and files in the project. The screenshot shows the overall structure; it is not intended to document every file individually.
 
 ```{r screenshot-structure, echo=FALSE, out.width="80%"}
 knitr::include_graphics("images/folder_structure1.png")
@@ -48,4 +48,11 @@ cat(readLines("README.md"), sep = "\n")
 
 Applying these principles to both projects showed me that good data management is important for small analysis projects as well as for projects involving large datasets. A clear and consistent folder structure makes it easier to locate input data, intermediate files and results. Keeping a README with the relevant project information also helps other people understand where files belong and how the project is organised.
 
-These choices reflect the Guerrilla Analytics principles of using simple, visual project structures and keeping information about data close to the files it describes. They improve the clarity and maintainability of a project and make collaboration easier. However, a folder structure and README alone do not guarantee full reproducibility: that also depends on documenting the analysis workflow, software dependencies and the steps needed to regenerate the results.
+These choices apply several specific Guerrilla Analytics principles [@workflowsLesson3]:
+
+- **Use simple, visual project structures:** I separate source chapters, data, supporting code, images and rendered website files instead of mixing them in one folder.
+- **Keep information close to the data:** the root README explains the portfolio, while a separate [data README](https://github.com/davalyn/davalyn.github.io/blob/main/data/README.md) records the source, purpose and limitations of each dataset.
+- **Link stored data to the analysis and work products:** the R Markdown chapters read the files from the `data/` directory and document the transformations that produce the reported results.
+- **Use version control:** Git and GitHub track changes to the source chapters and supporting code.
+
+The directory structure and README improve clarity and maintainability, but they do not guarantee full reproducibility by themselves. Software dependencies, data availability and the steps needed to regenerate the results must also be documented.
