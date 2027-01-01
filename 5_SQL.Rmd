@@ -125,6 +125,21 @@ HAVING COUNT(*) > 1;
 
 The same check can be repeated for `flu_yearly` and `gapminder`. After checking the keys, the tables can be combined using an `INNER JOIN` on both `country` and `year`.
 
+I can also check the expected size of the result directly in PostgreSQL:
+
+```sql
+SELECT COUNT(*) AS number_of_joined_rows
+FROM dengue_yearly AS dengue
+INNER JOIN flu_yearly AS flu
+    ON dengue.country = flu.country
+    AND dengue.year = flu.year
+INNER JOIN gapminder AS gapminder
+    ON dengue.country = gapminder.country
+    AND dengue.year = gapminder.year;
+```
+
+The exported CSV contains 56 rows, corresponding to four shared countries across 14 years (2002–2015).
+
 ```sql
 SELECT
     dengue.country,
@@ -166,11 +181,21 @@ ggplot(joined_data, aes(x = year, y = flu, color = country)) +
   geom_point() +
   labs(title = "Google Flu Trends activity estimate", x = "Year", y = "Mean weekly activity estimate") +
   theme_minimal()
+
+# Exploratory comparison with a Gapminder indicator
+ggplot(joined_data, aes(x = life_expectancy, y = dengue, colour = country)) +
+  geom_point(size = 2) +
+  labs(
+    title = "Dengue-search activity estimate and life expectancy",
+    x = "Life expectancy (years)",
+    y = "Annual mean Google Dengue Trends estimate"
+  ) +
+  theme_minimal()
 ```
 
 ## Conclusion
 
-The datasets were combined using PostgreSQL and the exported result was imported into R for visualisation. The 56 rows represent the four countries and 14 years shared by all three datasets. The line graphs show annual averages of the weekly Google activity estimates, not annual counts of dengue or influenza cases.
+The datasets were combined using PostgreSQL and the exported result was imported into R for visualisation. The 56 rows represent the four countries and 14 years shared by all three datasets. The line graphs show annual averages of the weekly Google activity estimates, not annual counts of dengue or influenza cases. The additional scatterplot uses a Gapminder indicator from the joined table to illustrate that the combined dataset can also be explored across variables. It is descriptive only and does not imply that life expectancy causes, predicts or measures dengue activity.
 
 An `INNER JOIN` retains only country-year combinations present in all three tables. It therefore excludes unmatched records. Checking that each table has unique country-year keys is important to avoid unintentionally multiplying rows during the join. In addition, summarising weekly observations as yearly averages makes the datasets compatible with Gapminder, but it removes seasonal and within-year variation. The resulting graphs are descriptive and do not establish a causal relationship between dengue, flu and the Gapminder indicators.
 
