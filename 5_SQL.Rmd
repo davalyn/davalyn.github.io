@@ -131,9 +131,9 @@ SELECT
     dengue.year,
     dengue.dengue,
     flu.flu,
-    gapminder.lifeExp,
-    gapminder.pop,
-    gapminder.gdpPercap,
+    gapminder.life_expectancy,
+    gapminder.population,
+    gapminder.gdp,
     gapminder.continent
 FROM dengue_yearly AS dengue
 INNER JOIN flu_yearly AS flu
