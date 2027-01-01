@@ -9,13 +9,19 @@ link-citations: true
 
 # Welcome! {-}
 
-Welcome to my Data Science for Biology 2 portfolio.
+Welcome to my **Data Science for Biology 2 portfolio**.
 
 ![](images/welcome_picture.png){width=75%}
 
-This portfolio showcases my learning journey throughout the DSFB2 course, highlighting the development of my skills in biological data analysis, programming and bioinformatics. It brings together the assignments, projects and practical work I have completed during the course, reflecting both my progress and the knowledge I have gained.
+This portfolio documents my development in biological data analysis, programming and reproducible research. It brings together practical assignments and projects completed during DSFB2, with a focus on applying computational methods to biological and biomedical questions.
 
 </div>
+
+## About this portfolio
+
+The portfolio covers several parts of a data-science workflow: managing data and code, working with relational databases, developing reusable R functions, building parameterized reports and evaluating whether analyses can be reproduced. It also includes a machine-learning project and my CV and future career plan.
+
+My broader interests are in bioinformatics and computational biology, particularly the use of data-science and machine-learning methods to analyse molecular and biomedical datasets.
 
 ---
 
