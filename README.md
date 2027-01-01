@@ -37,9 +37,10 @@ The portfolio is written in R Markdown and built with Bookdown. From the reposit
 
 ```r
 bookdown::render_book("index.Rmd")
+source("render_report.R")
 ```
 
-The `_bookdown.yml` configuration sets `docs/` as the output directory. Review the rendered site before publishing it.
+The `_bookdown.yml` configuration sets `docs/` as the output directory. The second command renders the parameterized COVID-19 report and copies it into `docs/`. Review the rendered portfolio and report before publishing the updated files.
 
 ## Reproducibility and version control
 
