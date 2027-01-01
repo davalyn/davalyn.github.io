@@ -1,12 +1,12 @@
 # Data management
 
-In this section, I demonstrate how I applied the Guerilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
+In this section, I demonstrate how I applied the Guerrilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
 
-The focus of this assignment was on making files easier to locate and understand through a consistent folder structure and README documentation.
+The aim was to make project files easier to locate and understand by using a clear folder structure and README documentation.
 
 ## RNA-seq DAUR2
 
-For this assignment, I applied the Guerilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2 module. I created a structured folder hierarchy on my laptop to organise the different files, including FASTQ, BAM and count files. I also created a README file describing the contents and organisation of the folders.
+For this assignment, I applied the Guerrilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2 module. I created a structured folder hierarchy on my laptop to organise the different files, including FASTQ, BAM and count files. I also created a README file describing the contents and organisation of the folders.
 
 ### Folder structure
 
@@ -26,7 +26,7 @@ knitr::include_graphics("images/readme1.png")
 
 ## Portfolio repository
 
-I also applied the Guerilla Analytics data management principles to my DSFB2 portfolio repository. I organised the files into separate folders to maintain a clear and consistent structure. A README file was added to describe the repository and explain its organisation.
+I also applied the same principles to my DSFB2 portfolio repository. I organised the files into separate folders to keep related materials together and make the repository easier to navigate. I added a README file to describe the repository and explain its organisation.
 
 ### Folder structure
 
@@ -46,6 +46,6 @@ knitr::include_graphics("images/readme2.png")
 
 ## Reflection
 
-Applying the same principles to both projects showed me that data management is relevant not only to large datasets, but also to the organisation of an analysis project and its supporting documentation. A consistent folder structure makes it easier to locate input data, intermediate files and results, while a README helps other people understand how the project is organised.
+Applying these principles to both projects showed me that good data management is important for small analysis projects as well as for projects involving large datasets. A clear and consistent folder structure makes it easier to locate input data, intermediate files and results. Keeping a README with the relevant project information also helps other people understand where files belong and how the project is organised.
 
-These steps improve the clarity and maintainability of a project. However, a folder structure and README alone do not guarantee full reproducibility: that also depends on documenting the analysis workflow, software dependencies and the steps needed to regenerate the results.
+These choices reflect the Guerrilla Analytics principles of using simple, visual project structures and keeping information about data close to the files it describes. They improve the clarity and maintainability of a project and make collaboration easier. However, a folder structure and README alone do not guarantee full reproducibility: that also depends on documenting the analysis workflow, software dependencies and the steps needed to regenerate the results.
