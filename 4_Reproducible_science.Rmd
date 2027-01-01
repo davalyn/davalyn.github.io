@@ -241,7 +241,7 @@ The researchers present a workflow for translating the nutritional composition o
 
 <h4>Code description</h4>
 
-The repository contains R scripts for the computational workflow described in the article. The analysis uses a genome-scale metabolic model and Flux Balance Analysis to calculate predicted growth under different nutrient-input assumptions. The scripts then summarise and visualise model outputs. This description is based on the article and repository materials; it should not be read as a claim that I independently verified every modelling step.
+The repository contains R scripts for the computational workflow described in the article. The analysis uses a genome-scale metabolic model and Flux Balance Analysis to calculate predicted growth under different nutrient-input assumptions. The scripts then summarise and visualise model outputs. The [repository README](https://github.com/maringos/StepDiet/blob/master/README.md) states that the *E. coli* models are downloaded separately from the BiGG database rather than included in the repository. The scripts also contain hard-coded local directory paths, which need to be adapted before they can be run in another environment. This description is based on the article and repository materials; it should not be read as a claim that I independently verified every modelling step.
 
 <h4>Readability</h4>
 
