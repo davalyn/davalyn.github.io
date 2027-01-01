@@ -198,7 +198,8 @@ confusionMatrix(predictions, y_test, positive = "COVID19")
 As a simple baseline, I also compare the Random Forest with a majority-class classifier. This baseline always predicts the most common class in the training data.
 
 ```{r baseline_model}
-baseline_class <- names(which.max(table(y_train)))
+training_class_counts <- table(y_train)
+baseline_class <- names(training_class_counts)[which.max(training_class_counts)]
 baseline_predictions <- factor(
   rep(baseline_class, length(y_test)),
   levels = levels(y_test)
