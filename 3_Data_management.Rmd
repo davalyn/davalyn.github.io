@@ -1,4 +1,4 @@
-# Organising data and analysis projects
+# Organising data and analysis projects {#data-management}
 
 In this section, I demonstrate how I applied the Guerrilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
 
