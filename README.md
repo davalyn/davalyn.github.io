@@ -1,34 +1,35 @@
-# Portfolio DSFB2
+# DSFB2 Portfolio
 
-Deze repository bevat mijn portfolio voor DSFB2.
+This repository contains my portfolio for **Data Science for Biology 2 (DSFB2)**. The portfolio documents my development in biological data analysis, programming, data management and reproducible research.
 
-## Inhoud
+## Published portfolio
 
-De repository bevat de volgende onderdelen:
+The portfolio is published with GitHub Pages:
 
-- `index.Rmd`: de startpagina van het portfolio.
-- `1a_CV.Rmd`: curriculum vitae.
-- `1b_Toekomstplan.Rmd`: toekomstplan.
-- `2_Vrije_opdracht.Rmd`: vrije opdracht.
-- `3a_RNA-seq_DAUR2.Rmd`: data management van het RNA-seq-project.
-- `3b_Portfolio_repository.Rmd`: data management van de portfolio repository.
-- `4a_Analyse_reproduceren.Rmd`: analyse reproduceren.
-- `4b_Reproduceerbaarheid_beoordelen.Rmd`: reproduceerbaarheid beoordelen.
-- `5_SQL.Rmd`: SQL-opdracht.
-- `6_R_package.Rmd`: R-package-opdracht.
+**https://davalyn.github.io/**
 
-## Mappenstructuur
+## Portfolio contents
 
-- `data/`: voor databestanden.
-- `code/`: voor losse R-scripts.
-- `images/`: voor afbeeldingen.
-- `_book/`: gegenereerde Bookdown-website.
-- `libs/`: ondersteunende bestanden voor de HTML-website.
+The Bookdown website contains the following sections:
 
-## Data management
+1. **CV and future career plan** – education, technical skills, projects and professional direction.
+2. **Machine-learning project** – applying a machine-learning workflow to a biological classification problem.
+3. **Data management** – applying data-management principles to the DAUR2 RNA-seq project and this portfolio repository.
+4. **Reproducible science** – reproducing an analysis and evaluating the reproducibility of published research.
+5. **SQL and relational data** – preparing datasets, importing them into PostgreSQL, joining tables and visualising the exported results.
+6. **R package development** – developing and documenting the `cleanDataTools` package.
+7. **Parameterized R Markdown** – generating reports using user-defined parameters.
 
-- Bestanden worden logisch georganiseerd in aparte mappen.
-- Bestandsnamen zijn duidelijk en herkenbaar.
-- De R Markdown-hoofdstukken blijven in de hoofdmap voor Bookdown.
-- Git wordt gebruikt voor versiebeheer van de repository.
+## Repository structure
+
+- `*.Rmd`: source chapters used to build the Bookdown portfolio.
+- `data/`: datasets used in the assignments.
+- `code/`: supporting R scripts.
+- `images/`: figures and screenshots included in the portfolio.
+- `docs/`: rendered website files served by GitHub Pages.
+- `_bookdown.yml`: Bookdown configuration, including the output directory.
+
+## Reproducibility and version control
+
+The portfolio is written in R Markdown and built with Bookdown. Git and GitHub are used for version control and to make the source material and rendered portfolio publicly accessible. Data, code and figures are organised in separate folders to keep the repository structured and understandable.
 
