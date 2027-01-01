@@ -178,7 +178,7 @@ For further research, a dose-response analysis could be performed to estimate th
 2. Inspect the response values and replicate distribution at each concentration. Decide whether the response should be analysed as raw offspring counts or as values normalised to the negative control, and document that choice.
 3. Fit a four-parameter log-logistic model using `drc::drm()` and `drc::LL.4()`. Check whether the fitted curve and its upper and lower limits are biologically plausible.
 4. Plot the fitted curve together with the observations and inspect residuals and model fit. If the model does not describe the data adequately, investigate the data and model assumptions before interpreting an estimate.
-5. Estimate the concentration producing a 50% effect with `drc::ED()`, report its confidence interval and the concentration unit, and compare the estimate with the tested concentration range. An IC50 should only be reported when the response definition and fitted curve support that interpretation.
+5. Estimate the concentration at which the normalised response reaches 0.5 (half of the negative-control mean) with `drc::ED(..., 0.5, type = "absolute")`. Report its confidence interval and concentration unit, and compare the estimate with the tested concentration range. This defines the IC50 relative to the negative-control baseline; only report it when the fitted curve supports that interpretation.
 
 The following is an illustrative code structure; it has not been run as part of this portfolio:
 
@@ -200,8 +200,10 @@ dose_model <- drm(
   fct = LL.4(names = c("Slope", "Lower", "Upper", "IC50"))
 )
 
+# Estimate the concentration at which the normalised response is 0.5
+# (50% of the negative-control mean)
 plot(dose_model, type = "all")
-ED(dose_model, 50, interval = "delta")
+ED(dose_model, 0.5, type = "absolute", interval = "delta")
 ```
 
 Before using this workflow, I would replace `CHEMICAL_NAME` with one of the chemical names in the dataset and check that enough distinct positive concentrations and replicates are available.
