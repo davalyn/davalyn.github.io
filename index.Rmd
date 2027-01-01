@@ -19,7 +19,7 @@ This portfolio documents my development in biological data analysis, programming
 
 ## About this portfolio
 
-The portfolio covers several parts of a data-science workflow: managing data and code, working with relational databases, developing reusable R functions, building parameterized reports and evaluating whether analyses can be reproduced. It also includes a machine-learning project and my CV and future career plan.
+The portfolio covers several parts of a data-science workflow: managing data and code, working with relational databases, developing reusable R functions, building parameterized reports and evaluating whether analyses can be reproduced. It also includes a machine-learning project, my CV and future career plan, and a Projecticum case study on health technology assessment for AI in radiology.
 
 My broader interests are in bioinformatics and computational biology, particularly the use of data-science and machine-learning methods to analyse molecular and biomedical datasets.
 
