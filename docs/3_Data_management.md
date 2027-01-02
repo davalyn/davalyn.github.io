@@ -126,7 +126,7 @@ fs::dir_tree(".", recurse = 1)
 ## ├── reference-keys.txt
 ## ├── references.bib
 ## ├── render_report.R
-## ├── renderb536c5badc7.rds
+## ├── renderb836257eae76.rds
 ## ├── search_index.json
 ## └── videos
 ##     └── parameterized_report.mp4
