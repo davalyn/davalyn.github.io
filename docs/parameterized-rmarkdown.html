@@ -29,7 +29,7 @@
   
   
 <link rel="prev" href="projecticum-ai-in-radiology.html"/>
-<link rel="next" href="references-1.html"/>
+<link rel="next" href="references.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -268,9 +268,8 @@ div.csl-indent {
 <li class="chapter" data-level="8.3" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html#parameterized-report"><i class="fa fa-check"></i><b>8.3</b> Parameterized report</a></li>
 <li class="chapter" data-level="8.4" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html#results"><i class="fa fa-check"></i><b>8.4</b> Results</a></li>
 <li class="chapter" data-level="8.5" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html#reflection-3"><i class="fa fa-check"></i><b>8.5</b> Reflection</a></li>
-<li class="chapter" data-level="8.6" data-path="parameterized-rmarkdown.html"><a href="parameterized-rmarkdown.html#references"><i class="fa fa-check"></i><b>8.6</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="references-1.html"><a href="references-1.html"><i class="fa fa-check"></i>References</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 </ul>
 
       </nav>
@@ -298,53 +297,53 @@ div.csl-indent {
 </div>
 <div id="data-preparation" class="section level2 hasAnchor" number="8.2">
 <h2><span class="header-section-number">8.2</span> Data preparation<a href="parameterized-rmarkdown.html#data-preparation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The dataset contains daily information about COVID-19 cases and deaths in EU/EEA countries. The ECDC archived this dataset on 27 October 2022 and stopped updating it from 1 November 2022 <span class="citation">(<a href="references-1.html#ref-ecdcDailyArchive">European Centre for Disease Prevention and Control 2022</a>)</span>. I loaded the required R packages and imported the archived dataset using <code>read.csv()</code>.</p>
-<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="parameterized-rmarkdown.html#cb78-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb78-2"><a href="parameterized-rmarkdown.html#cb78-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb78-3"><a href="parameterized-rmarkdown.html#cb78-3" tabindex="-1"></a></span>
-<span id="cb78-4"><a href="parameterized-rmarkdown.html#cb78-4" tabindex="-1"></a>covid_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
-<span id="cb78-5"><a href="parameterized-rmarkdown.html#cb78-5" tabindex="-1"></a>  <span class="st">&quot;https://opendata.ecdc.europa.eu/covid19/nationalcasedeath_eueea_daily_ei/csv&quot;</span></span>
-<span id="cb78-6"><a href="parameterized-rmarkdown.html#cb78-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>The dataset contains daily information about COVID-19 cases and deaths in EU/EEA countries. The ECDC archived this dataset on 27 October 2022 and stopped updating it from 1 November 2022 <span class="citation">(<a href="references.html#ref-ecdcDailyArchive">European Centre for Disease Prevention and Control 2022</a>)</span>. I loaded the required R packages and imported the archived dataset using <code>read.csv()</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="parameterized-rmarkdown.html#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="parameterized-rmarkdown.html#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="parameterized-rmarkdown.html#cb1-3" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="parameterized-rmarkdown.html#cb1-4" tabindex="-1"></a>covid_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb1-5"><a href="parameterized-rmarkdown.html#cb1-5" tabindex="-1"></a>  <span class="st">&quot;https://opendata.ecdc.europa.eu/covid19/nationalcasedeath_eueea_daily_ei/csv&quot;</span></span>
+<span id="cb1-6"><a href="parameterized-rmarkdown.html#cb1-6" tabindex="-1"></a>)</span></code></pre></div>
 <p>Next, I used <code>filter()</code> from the dplyr package to select the relevant observations. The dataset was filtered based on the selected country, year and months.</p>
-<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="parameterized-rmarkdown.html#cb79-1" tabindex="-1"></a>covid_selected <span class="ot">&lt;-</span> covid_data <span class="sc">%&gt;%</span></span>
-<span id="cb79-2"><a href="parameterized-rmarkdown.html#cb79-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
-<span id="cb79-3"><a href="parameterized-rmarkdown.html#cb79-3" tabindex="-1"></a>    countriesAndTerritories <span class="sc">==</span> params<span class="sc">$</span>country,</span>
-<span id="cb79-4"><a href="parameterized-rmarkdown.html#cb79-4" tabindex="-1"></a>    year <span class="sc">==</span> params<span class="sc">$</span>year,</span>
-<span id="cb79-5"><a href="parameterized-rmarkdown.html#cb79-5" tabindex="-1"></a>    month <span class="sc">%in%</span> params<span class="sc">$</span>months</span>
-<span id="cb79-6"><a href="parameterized-rmarkdown.html#cb79-6" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="parameterized-rmarkdown.html#cb2-1" tabindex="-1"></a>covid_selected <span class="ot">&lt;-</span> covid_data <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="parameterized-rmarkdown.html#cb2-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb2-3"><a href="parameterized-rmarkdown.html#cb2-3" tabindex="-1"></a>    countriesAndTerritories <span class="sc">==</span> params<span class="sc">$</span>country,</span>
+<span id="cb2-4"><a href="parameterized-rmarkdown.html#cb2-4" tabindex="-1"></a>    year <span class="sc">==</span> params<span class="sc">$</span>year,</span>
+<span id="cb2-5"><a href="parameterized-rmarkdown.html#cb2-5" tabindex="-1"></a>    month <span class="sc">%in%</span> params<span class="sc">$</span>months</span>
+<span id="cb2-6"><a href="parameterized-rmarkdown.html#cb2-6" tabindex="-1"></a>  )</span></code></pre></div>
 <p>The <code>%in%</code> operator allows the report to select multiple months instead of only one month.</p>
 <p>Finally, I converted the <code>dateRep</code> column into a date format using <code>as.Date()</code>. This makes it possible to treat the observations as dates when displaying them in the graphs.</p>
-<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="parameterized-rmarkdown.html#cb80-1" tabindex="-1"></a>covid_selected<span class="sc">$</span>dateRep <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(</span>
-<span id="cb80-2"><a href="parameterized-rmarkdown.html#cb80-2" tabindex="-1"></a>  covid_selected<span class="sc">$</span>dateRep,</span>
-<span id="cb80-3"><a href="parameterized-rmarkdown.html#cb80-3" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">&quot;%d/%m/%Y&quot;</span></span>
-<span id="cb80-4"><a href="parameterized-rmarkdown.html#cb80-4" tabindex="-1"></a>)</span>
-<span id="cb80-5"><a href="parameterized-rmarkdown.html#cb80-5" tabindex="-1"></a></span>
-<span id="cb80-6"><a href="parameterized-rmarkdown.html#cb80-6" tabindex="-1"></a>covid_selected <span class="ot">&lt;-</span> covid_selected <span class="sc">%&gt;%</span></span>
-<span id="cb80-7"><a href="parameterized-rmarkdown.html#cb80-7" tabindex="-1"></a>  <span class="fu">arrange</span>(dateRep)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="parameterized-rmarkdown.html#cb3-1" tabindex="-1"></a>covid_selected<span class="sc">$</span>dateRep <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(</span>
+<span id="cb3-2"><a href="parameterized-rmarkdown.html#cb3-2" tabindex="-1"></a>  covid_selected<span class="sc">$</span>dateRep,</span>
+<span id="cb3-3"><a href="parameterized-rmarkdown.html#cb3-3" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">&quot;%d/%m/%Y&quot;</span></span>
+<span id="cb3-4"><a href="parameterized-rmarkdown.html#cb3-4" tabindex="-1"></a>)</span>
+<span id="cb3-5"><a href="parameterized-rmarkdown.html#cb3-5" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="parameterized-rmarkdown.html#cb3-6" tabindex="-1"></a>covid_selected <span class="ot">&lt;-</span> covid_selected <span class="sc">%&gt;%</span></span>
+<span id="cb3-7"><a href="parameterized-rmarkdown.html#cb3-7" tabindex="-1"></a>  <span class="fu">arrange</span>(dateRep)</span></code></pre></div>
 <p>Arranging the observations by date ensures that the line graphs follow chronological order when multiple months are selected.</p>
 </div>
 <div id="parameterized-report" class="section level2 hasAnchor" number="8.3">
 <h2><span class="header-section-number">8.3</span> Parameterized report<a href="parameterized-rmarkdown.html#parameterized-report" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>To make the report flexible, I added three parameters to the YAML header of <code>COVID19_report.Rmd</code>: country, year and months. The current defaults are Netherlands, 2021 and October–December.</p>
-<div class="sourceCode" id="cb81"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb81-1"><a href="parameterized-rmarkdown.html#cb81-1" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb81-2"><a href="parameterized-rmarkdown.html#cb81-2" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;COVID-19 report&quot;</span></span>
-<span id="cb81-3"><a href="parameterized-rmarkdown.html#cb81-3" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_document</span></span>
-<span id="cb81-4"><a href="parameterized-rmarkdown.html#cb81-4" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
-<span id="cb81-5"><a href="parameterized-rmarkdown.html#cb81-5" tabindex="-1"></a><span class="at">  </span><span class="fu">country</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Netherlands&quot;</span></span>
-<span id="cb81-6"><a href="parameterized-rmarkdown.html#cb81-6" tabindex="-1"></a><span class="at">  </span><span class="fu">year</span><span class="kw">:</span><span class="at"> </span><span class="dv">2021</span></span>
-<span id="cb81-7"><a href="parameterized-rmarkdown.html#cb81-7" tabindex="-1"></a><span class="at">  </span><span class="fu">months</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">10</span><span class="kw">,</span><span class="at"> </span><span class="dv">11</span><span class="kw">,</span><span class="at"> </span><span class="dv">12</span><span class="kw">]</span></span>
-<span id="cb81-8"><a href="parameterized-rmarkdown.html#cb81-8" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="parameterized-rmarkdown.html#cb4-1" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="parameterized-rmarkdown.html#cb4-2" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;COVID-19 report&quot;</span></span>
+<span id="cb4-3"><a href="parameterized-rmarkdown.html#cb4-3" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_document</span></span>
+<span id="cb4-4"><a href="parameterized-rmarkdown.html#cb4-4" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb4-5"><a href="parameterized-rmarkdown.html#cb4-5" tabindex="-1"></a><span class="at">  </span><span class="fu">country</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Netherlands&quot;</span></span>
+<span id="cb4-6"><a href="parameterized-rmarkdown.html#cb4-6" tabindex="-1"></a><span class="at">  </span><span class="fu">year</span><span class="kw">:</span><span class="at"> </span><span class="dv">2021</span></span>
+<span id="cb4-7"><a href="parameterized-rmarkdown.html#cb4-7" tabindex="-1"></a><span class="at">  </span><span class="fu">months</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">10</span><span class="kw">,</span><span class="at"> </span><span class="dv">11</span><span class="kw">,</span><span class="at"> </span><span class="dv">12</span><span class="kw">]</span></span>
+<span id="cb4-8"><a href="parameterized-rmarkdown.html#cb4-8" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>These parameters have default values, which are used when the report is knitted without specifying alternative values. Inside the R code chunks, I accessed the parameters using <code>params$</code>. This allows the filtering process and graph titles to change automatically based on the selected values.</p>
 <p>To generate reports with different parameter values, I created a separate R script called <code>render_report.R</code>. In this script, I used <code>rmarkdown::render()</code> and passed the desired values through <code>params = list()</code>.</p>
 <p>For example:</p>
-<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="parameterized-rmarkdown.html#cb82-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
-<span id="cb82-2"><a href="parameterized-rmarkdown.html#cb82-2" tabindex="-1"></a>  <span class="st">&quot;code/COVID19_report.Rmd&quot;</span>,</span>
-<span id="cb82-3"><a href="parameterized-rmarkdown.html#cb82-3" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
-<span id="cb82-4"><a href="parameterized-rmarkdown.html#cb82-4" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Netherlands&quot;</span>,</span>
-<span id="cb82-5"><a href="parameterized-rmarkdown.html#cb82-5" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2021</span>,</span>
-<span id="cb82-6"><a href="parameterized-rmarkdown.html#cb82-6" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb82-7"><a href="parameterized-rmarkdown.html#cb82-7" tabindex="-1"></a>  )</span>
-<span id="cb82-8"><a href="parameterized-rmarkdown.html#cb82-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="parameterized-rmarkdown.html#cb5-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
+<span id="cb5-2"><a href="parameterized-rmarkdown.html#cb5-2" tabindex="-1"></a>  <span class="st">&quot;code/COVID19_report.Rmd&quot;</span>,</span>
+<span id="cb5-3"><a href="parameterized-rmarkdown.html#cb5-3" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
+<span id="cb5-4"><a href="parameterized-rmarkdown.html#cb5-4" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Netherlands&quot;</span>,</span>
+<span id="cb5-5"><a href="parameterized-rmarkdown.html#cb5-5" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2021</span>,</span>
+<span id="cb5-6"><a href="parameterized-rmarkdown.html#cb5-6" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb5-7"><a href="parameterized-rmarkdown.html#cb5-7" tabindex="-1"></a>  )</span>
+<span id="cb5-8"><a href="parameterized-rmarkdown.html#cb5-8" tabindex="-1"></a>)</span></code></pre></div>
 <p>By supplying parameter values when rendering, I can generate reports for different countries, years and combinations of months while keeping the report template unchanged. The separate script also makes it easier to automate the generation of multiple reports.</p>
 </div>
 <div id="results" class="section level2 hasAnchor" number="8.4">
@@ -363,9 +362,6 @@ div.csl-indent {
 <p>During this assignment, I learned how to create a parameterized R Markdown report using YAML parameters and how to use these parameters in R code to filter data and generate graphs based on different selections.</p>
 <p>One challenge was displaying the dates correctly in the graphs. Initially, the <code>dateRep</code> variable was stored as character data, which caused problems when creating a line graph. I solved this by converting the variable into a date format using <code>as.Date()</code> and arranging the observations chronologically.</p>
 <p>I also learned how to use <code>rmarkdown::render()</code> from a separate R script. This separates the report template from the values used to generate a specific report and makes the analysis easier to reuse. The current script contains one <code>render()</code> call; generating a batch of reports would require additional calls or a loop. For a fully reproducible report, the data source and software dependencies also need to remain available and be documented.</p>
-</div>
-<div id="references" class="section level2 hasAnchor" number="8.6">
-<h2><span class="header-section-number">8.6</span> References<a href="parameterized-rmarkdown.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 
 </div>
 </div>
@@ -375,7 +371,7 @@ div.csl-indent {
         </div>
       </div>
 <a href="projecticum-ai-in-radiology.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="references-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="references.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
