@@ -2,15 +2,28 @@
 
 In this section, I demonstrate how I applied the Guerrilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
 
-The aim was to make project files easier to locate and understand by using a clear folder structure and README documentation.
+The main principles I focused on are:
+
+- **Use relative paths:** 
+- **Preserve original data:** 
+- **Maintain a clear project structure:** 
+- **Use one RStudio project per project:** 
+- **Keep data documentation close to the data:** 
+
+By applying these principles, I aimed to create clear project structures, document the organisation of the folders and make files easier to locate and understand.
 
 ## RNA-seq DAUR2
 
-For this assignment, I applied the Guerrilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2 module. I created a structured folder hierarchy on my laptop to keep the files for the RNA-seq workflow organised. I also created a README file describing the contents and organisation of the folders.
+For this assignment, I applied the Guerrilla Analytics data management principles to the RNA-seq formative assignment from the DAUR2. I created a structured folder hierarchy on my laptop to organise the files used in the RNA-seq workflow. Instead of downloading all the original data, I created empty files with the same names as the files on the server. 
 
 ### Folder structure
 
-The folder structure was inspected using the `dir_tree()` function from the `fs` package. This provides a compact overview of the directories and files in the project. The screenshot shows the overall structure; it is not intended to document every file individually.
+The folder structure was inspected using the `dir_tree()` function from the `fs` package:
+```{r folder-structure, eval=FALSE}
+fs::dir_tree("~/RNAseq_DAUR2")
+```
+
+The screenshot shows the organisation of the directories and files, including the locations of the different RNA-seq data files.
 
 ```{r screenshot-structure, echo=FALSE, out.width="80%"}
 knitr::include_graphics("images/folder_structure1.png")
@@ -18,7 +31,7 @@ knitr::include_graphics("images/folder_structure1.png")
 
 ### README file
 
-The README file provides an overview of the folder structure and explains where the different files are stored. This makes it easier to understand the project organisation without having to inspect every folder individually.
+A README file was created to document the folder structure and describe the contents of the different directories. It explains where the different types of RNA-seq files, such as FASTQ, BAM and count files, are stored.
 
 ```{r screenshot-readme1, echo=FALSE, out.width="70%"}
 knitr::include_graphics("images/readme1.png")
@@ -26,33 +39,26 @@ knitr::include_graphics("images/readme1.png")
 
 ## Portfolio repository
 
-I also applied the same principles to my DSFB2 portfolio repository. I keep source chapters, data, supporting code, images and rendered website files in separate folders. This separates the editable source material from the published output and makes the repository easier to navigate. I added a README file to describe the repository and explain its organisation.
+I also applied the Guerrilla Analytics data management principles to my DSFB2 portfolio. The repository contains the source files, datasets, supporting code and media used throughout the portfolio, as well as the rendered website files.
+
+The files are organised into separate directories according to their purpose. This keeps the project structure clear and makes it easier to distinguish between source material, supporting files and published output. This repository also has a README file that describes the project and explains its organisation.
 
 ### Folder structure
 
-The current repository structure can be inspected directly with `fs::dir_tree()`. Unlike a static screenshot, this output is generated from the repository at render time and therefore stays aligned with the files in the project.
+The repository structure was also inspected using the same `dir_tree()` function from the `fs` package. The screenshot below shows the directory structure and the files contained in the repository.
 
-```{r portfolio-structure}
-fs::dir_tree(".", recurse = 1)
+```{r portfolio-structure, echo=FALSE, out.width="40%"}
+knitr::include_graphics("images/folder_structure2.png")
 ```
 
 ### README file
 
-The README documents the purpose of the repository, the contents of the portfolio and the folder structure. I display its current contents directly from the file so that the documentation shown here does not become an outdated screenshot.
+The README file documents the purpose and contents of the portfolio repository. It describes the different chapters, explains the organisation of the main directories and provides instructions for rebuilding the website.
 
-```{r portfolio-readme}
-cat(readLines("README.md"), sep = "\n")
+```{r portfolio-readme, echo=FALSE, out.width="90%"}
+knitr::include_graphics("images/readme2.png")
 ```
 
 ## Reflection
 
-Applying these principles to both projects showed me that good data management is important for small analysis projects as well as for projects involving large datasets. A clear and consistent folder structure makes it easier to locate input data, intermediate files and results. Keeping a README with the relevant project information also helps other people understand where files belong and how the project is organised.
-
-These choices apply several specific Guerrilla Analytics principles [@workflowsLesson3]:
-
-- **Use simple, visual project structures:** I separate source chapters, data, supporting code, images and rendered website files instead of mixing them in one folder.
-- **Keep information close to the data:** the root README explains the portfolio, while a separate [data README](https://github.com/davalyn/davalyn.github.io/blob/main/data/README.md) records the source, purpose and limitations of each dataset.
-- **Link stored data to the analysis and work products:** the R Markdown chapters read the files from the `data/` directory and document the transformations that produce the reported results.
-- **Use version control:** Git and GitHub track changes to the source chapters and supporting code.
-
-The directory structure and README improve clarity and maintainability, but they do not guarantee full reproducibility by themselves. Software dependencies, data availability and the steps needed to regenerate the results must also be documented.
+Applying the Guerrilla Analytics principles to both projects showed me the importance of a clear and consistent folder structure. Separating source files, datasets, supporting code and output makes it easier to locate files and understand their purpose. The README files provide additional documentation about the contents and organisation of each project. This helps other users understand the structure without having to inspect every file individually.
