@@ -88,6 +88,15 @@ The parameterized report generates two graphs based on the selected country, yea
 
 The committed `render_report.R` script renders one configuration: Netherlands, 2021, January–March, and writes the resulting HTML file directly to `docs/` so it is published with the portfolio. A rendered example containing the two graphs is available in the [published HTML report](https://davalyn.github.io/COVID19_report.html). The YAML defaults in `COVID19_report.Rmd` are Netherlands, 2021, October–December. These are the two configurations documented in the repository; I do not claim additional test runs for other countries or periods.
 
+**Video demonstration**
+
+The following video demonstrates how the parameterized report works. I show how changing the country, year and selected months generates a new report automatically, without modifying the original R Markdown template.
+
+<video width="100%" controls preload="metadata">
+  <source src="videos/parameterized_report.mp4" type="video/mp4">
+  Your browser does not support HTML5 video. Please check that the video file is available.
+</video>
+
 ## Reflection
 
 During this assignment, I learned how to create a parameterized R Markdown report using YAML parameters and how to use these parameters in R code to filter data and generate graphs based on different selections.

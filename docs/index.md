@@ -1,6 +1,8 @@
 ---
 site: bookdown::bookdown_site
-output: bookdown::gitbook
+output:
+  bookdown::gitbook:
+    split_bib: false
 bibliography: references.bib
 link-citations: true
 ---

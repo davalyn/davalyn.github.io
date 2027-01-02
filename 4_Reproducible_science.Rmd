@@ -8,7 +8,7 @@ In this section, I demonstrate my understanding of reproducible science through 
 
 First, I import the dataset using the `readxl` package.
 
-```{r setup, include=FALSE}
+```{r setup-reproducible, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE)
 
 library(readxl)

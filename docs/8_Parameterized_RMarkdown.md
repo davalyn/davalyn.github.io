@@ -1,4 +1,4 @@
-# Generating reusable COVID-19 reports with parameters {#parameterized-rmarkdown}
+# Parameterized RMarkdown
 
 In this section, I analyse the daily number of reported COVID-19 cases and COVID-19-related deaths in European countries using data from the European Centre for Disease Prevention and Control (ECDC).
 
@@ -86,7 +86,16 @@ By supplying parameter values when rendering, I can generate reports for differe
 
 The parameterized report generates two graphs based on the selected country, year and months. The first graph displays the number of daily reported COVID-19 cases, and the second displays the number of daily reported COVID-19-related deaths. Both graphs use the `dateRep` variable on the x-axis to display observations in chronological order.
 
-The committed `render_report.R` script renders one configuration: Netherlands, 2021, January–March, and copies the resulting HTML file to `docs/` so it is published with the portfolio. A rendered example containing the two graphs is available in the [published HTML report](https://davalyn.github.io/COVID19_report.html). The YAML defaults in `COVID19_report.Rmd` are Netherlands, 2021, October–December. These are the two configurations documented in the repository; I do not claim additional test runs for other countries or periods.
+The committed `render_report.R` script renders one configuration: Netherlands, 2021, January–March, and writes the resulting HTML file directly to `docs/` so it is published with the portfolio. A rendered example containing the two graphs is available in the [published HTML report](https://davalyn.github.io/COVID19_report.html). The YAML defaults in `COVID19_report.Rmd` are Netherlands, 2021, October–December. These are the two configurations documented in the repository; I do not claim additional test runs for other countries or periods.
+
+**Video demonstration**
+
+The following video demonstrates how the parameterized report works. I show how changing the country, year and selected months generates a new report automatically, without modifying the original R Markdown template.
+
+<video width="100%" controls preload="metadata">
+  <source src="videos/parameterized_report.mp4" type="video/mp4">
+  Your browser does not support HTML5 video. Please check that the video file is available.
+</video>
 
 ## Reflection
 

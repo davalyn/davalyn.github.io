@@ -1,8 +1,14 @@
-# Classifying COVID-19 using whole-blood gene expression data {#machine-learning-for-covid-19-classification}
+# Machine Learning for COVID-19 classification
 
 ## Learning objective
 
 This project develops my ability to apply machine-learning methods to biological data using R. Building on my experience with R and RNA-seq analysis, I focused on how a supervised algorithm can identify patterns in gene-expression profiles and use them to classify samples.
+
+## Connection to my future plans
+
+My longer-term goal is to work in the medical or life-sciences sector in a data science role, such as computational biology or biomedical data science. I am particularly interested in applying machine learning to molecular data, including gene-expression and sequencing datasets. Machine learning is therefore a relevant skill for my future because it can help identify patterns in high-dimensional biological data and support the development of predictive models.
+
+I chose this project to build on my existing experience with R and RNA-seq analysis and to learn how to move from exploring gene-expression data to training and evaluating a supervised classifier. This is a useful foundation for the type of work I would like to do during my future internship and career. The project is a first step: I still want to develop my knowledge of model validation, feature selection and the interpretation of biological predictors.
 
 ## Learning approach
 
@@ -18,6 +24,15 @@ With 32 hours available for this project, my initial plan was as follows. During
 | Evaluating model performance and interpreting results | 5 hours |
 | Reporting the results | 4 hours |
 | **Total** | **32 hours** |
+
+I planned to complete the work in the following sequence within the available 32 hours:
+
+1. **Start:** spend the first 4 hours learning the machine-learning concepts needed for classification.
+2. **Preparation:** use the next 8 hours to learn the R workflow and packages, find a suitable dataset and inspect it.
+3. **Analysis:** use the following 11 hours for preprocessing and fitting the Random Forest model.
+4. **Evaluation and reporting:** reserve the final 9 hours for evaluating the model, interpreting its limitations and writing up the results.
+
+This order allowed me to establish the theory and understand the dataset before modelling, and to reserve time at the end for critical evaluation rather than focusing only on model performance.
 
 ## Applied machine-learning analysis
 
@@ -304,7 +319,8 @@ As a simple baseline, I also compare the Random Forest with a majority-class cla
 
 
 ``` r
-baseline_class <- names(which.max(table(y_train)))
+training_class_counts <- table(y_train)
+baseline_class <- names(training_class_counts)[which.max(training_class_counts)]
 baseline_predictions <- factor(
   rep(baseline_class, length(y_test)),
   levels = levels(y_test)

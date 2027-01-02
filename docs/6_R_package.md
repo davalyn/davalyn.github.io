@@ -1,4 +1,4 @@
-# Building and sharing the cleanDataTools R package {#r-package}
+# R Package
 
 ## Introduction
 
@@ -48,7 +48,16 @@ I then used the `devtools::document()` command to generate the documentation fil
 
 To check whether my functions work correctly, I wrote a test for each function using `testthat`. The tests check whether missing values are counted correctly, duplicate rows are removed and the correct number of duplicate rows is reported.
 
-The original four function tests passed in my recorded test run. During a later review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a fifth regression test for a one-column data frame. The new test still needs to be executed, so the existing screenshot only documents the original four passing tests.
+During review, I identified an edge case in `remove_duplicates()`: without `drop = FALSE`, subsetting a one-column data frame can return a vector instead of a data frame. I corrected this behaviour and added a regression test to ensure that the result remains a data frame.
+
+I then ran the full package check with GitHub Actions using `R CMD check`. The package was installed, the R files passed syntax checking and the test suite completed successfully. The check reported `Status: OK`, with six passing test expectations and no failures, warnings or skipped tests:
+
+```text
+R CMD check: Status: OK
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 6 ]
+```
+
+The earlier local screenshot below shows the initial run of the four original tests. The later automated check also includes the one-column regression test. The complete check result is available in the [latest successful GitHub Actions workflow](https://github.com/davalyn/cleanDataTools/actions/runs/53207739532). This workflow also runs `devtools::install_github("davalyn/cleanDataTools")` from a clean GitHub Actions environment and verifies that the installed `remove_duplicates()` keeps a one-column data frame as a data frame; that installation smoke test passed.
 
 ![](images/passing_tests.png){ width=50% }
 
@@ -80,7 +89,7 @@ After installation, the package can be loaded using:
 library(cleanDataTools)
 ```
 
-In my original installation check, I ran all four functions and they produced the expected results. The subsequent one-column bug fix and additional regression test are newer changes; they still need to be tested in the updated package.
+In the original local installation check, I tested all four functions. The current source, including the one-column regression fix, has since passed package installation and `R CMD check` in GitHub Actions. The GitHub Actions workflow also verified installation from GitHub using `devtools::install_github()` and successfully loaded and exercised the installed package.
 
 ![](images/repo_overview.png){ width=100% }
 
@@ -92,6 +101,6 @@ During this assignment, I learned how an R package is structured and which compo
 
 Working with separate function files, roxygen2 documentation and automated tests was particularly educational. I also learned how GitHub can be used to share code and how a package can be installed directly from a repository.
 
-An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the four passing tests only cover the basic cases I implemented.
+An important insight is that reusable functions can make data-cleaning steps more consistent across analyses. Documentation and tests make the intended behaviour easier to understand and check. At the same time, the reliability of a package depends on the quality and coverage of its tests; the current test suite covers the four functions and the one-column regression case, but it does not cover every possible input.
 
 In the future, I can further expand cleanDataTools by adding additional data-cleaning functions and tests for more edge cases. This would make the package more robust and useful for future data analyses.

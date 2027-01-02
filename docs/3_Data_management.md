@@ -1,4 +1,4 @@
-# Organising data and analysis projects {#data-management}
+# Data management
 
 In this section, I demonstrate how I applied the Guerrilla Analytics data management principles to two projects: the RNA-seq formative assignment from DAUR2 and my DSFB2 portfolio repository.
 
@@ -52,6 +52,7 @@ fs::dir_tree(".", recurse = 1)
 ## ├── 6_R_package.Rmd
 ## ├── 7_Projecticum.Rmd
 ## ├── 8_Parameterized_RMarkdown.Rmd
+## ├── 9_References.Rmd
 ## ├── README.md
 ## ├── _bookdown.yml
 ## ├── _bookdown_files
@@ -85,8 +86,13 @@ fs::dir_tree(".", recurse = 1)
 ## │   ├── 7_Projecticum.md
 ## │   ├── 7_References.md
 ## │   ├── 8_Parameterized_RMarkdown.md
+## │   ├── 9_References.md
+## │   ├── COVID19_Netherlands.html
 ## │   ├── COVID19_report.html
+## │   ├── COVID19_report_Germany.html
+## │   ├── COVID19_report_Italy.html
 ## │   ├── _main.html
+## │   ├── _main_files
 ## │   ├── cv.html
 ## │   ├── data-management.html
 ## │   ├── images
@@ -97,13 +103,15 @@ fs::dir_tree(".", recurse = 1)
 ## │   ├── parameterized-rmarkdown.html
 ## │   ├── projecticum-ai-in-radiology.html
 ## │   ├── r-package.html
+## │   ├── reference-keys.txt
 ## │   ├── references-1.html
 ## │   ├── references-2.html
 ## │   ├── references.html
 ## │   ├── reproducible-science.html
 ## │   ├── rmd.html
 ## │   ├── search_index.json
-## │   └── sql.html
+## │   ├── sql.html
+## │   └── videos
 ## ├── images
 ## │   ├── folder_structure1.png
 ## │   ├── folder_structure2.png
@@ -117,9 +125,11 @@ fs::dir_tree(".", recurse = 1)
 ## ├── index.md
 ## ├── reference-keys.txt
 ## ├── references.bib
-## ├── render5bcf33f901ff.rds
 ## ├── render_report.R
-## └── search_index.json
+## ├── renderb536c5badc7.rds
+## ├── search_index.json
+## └── videos
+##     └── parameterized_report.mp4
 ```
 
 ### README file

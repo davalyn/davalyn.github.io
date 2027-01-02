@@ -16,6 +16,7 @@ current-skills-and-preparation
 further-development
 machine-learning-for-covid-19-classification
 learning-objective
+connection-to-my-future-plans
 learning-approach
 applied-machine-learning-analysis
 importing-packages-and-data
@@ -78,3 +79,4 @@ data-preparation
 parameterized-report
 results
 reflection-3
+references

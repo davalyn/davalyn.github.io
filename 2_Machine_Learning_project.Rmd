@@ -42,7 +42,7 @@ I used the publicly available GEO dataset GSE152641 to address the following res
 
 The analysis is documented in this R Markdown chapter, including the code, data processing, visualisations, model evaluation and interpretation. It demonstrates how I processed a biological dataset, applied a classifier and critically assessed its performance.
 
-```{r setup, include=FALSE}
+```{r setup-ml, include=FALSE}
 knitr::opts_chunk$set(message = FALSE, warning = FALSE)
 ```
 
