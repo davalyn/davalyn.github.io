@@ -56,10 +56,10 @@ Obtained the propaedeutic certificate (60 ECTS).
 
 Applied a Random Forest classifier to public whole-blood RNA-seq data to distinguish COVID-19 patients from healthy controls.
 
-**Methods & Tools:** R · edgeR · Random Forest · caret · pROC · GEO
+**Methods & Tools:** R · Random Forest · caret · pROC · GEO
 
 - Matched GEO sample metadata with the gene-expression count matrix and performed data-quality checks.
-- Used a stratified 80/20 train/test split, training-set gene filtering and TMM normalisation.
+- Used a stratified 80/20 train/test split and training-set gene filtering.
 - Evaluated classification using a confusion matrix, sensitivity, specificity, balanced accuracy and ROC/AUC.
 - Achieved an AUC of 0.9792 on the held-out split; the small test set and absence of external validation limit generalisation.
 - Presented the full workflow and limitations in the [portfolio chapter](machine-learning-for-covid-19-classification.html).
