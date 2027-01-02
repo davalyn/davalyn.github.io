@@ -20,16 +20,41 @@ The Bookdown website contains the following sections:
 6. **R package development** – developing and documenting the `cleanDataTools` package.
 7. **Projecticum: AI in radiology** – translating an Excel-based health technology assessment model into an R package and an interactive Shiny dashboard.
 8. **Parameterized R Markdown** – generating reports using user-defined parameters.
+9. **References** – the bibliography containing the sources cited throughout the portfolio.
 
 ## Repository structure
 
-- `*.Rmd`: source chapters used to build the Bookdown portfolio.
-- `data/`: datasets used in the assignments.
-- `code/`: supporting R scripts and the parameterized COVID-19 report.
-- `images/`: figures and screenshots included in the portfolio.
-- `docs/`: rendered website files served by GitHub Pages.
-- `_bookdown.yml`: Bookdown configuration, including the output directory.
-- `references.bib`: bibliography used for citations in the portfolio.
+The repository is organised into separate folders for source files, datasets, supporting code, media and the published website.
+
+```text
+davalyn.github.io/
+├── code/
+│   └── COVID19_report.Rmd
+├── data/
+│   ├── GSE152641_Inflammatix_COVID19_counts_entrez.csv.gz
+│   ├── gapminder.csv
+│   └── ...
+├── docs/
+│   ├── index.html
+│   └── ...
+├── images/
+├── videos/
+├── 1_CV.Rmd
+├── 2_Machine_Learning_project.Rmd
+├── 3_Data_management.Rmd
+├── 4_Reproducible_science.Rmd
+├── 5_SQL.Rmd
+├── 6_R_package.Rmd
+├── 7_Projecticum.Rmd
+├── 8_Parameterized_RMarkdown.Rmd
+├── 9_References.Rmd
+├── index.Rmd
+├── references.bib
+├── render_report.R
+└── _bookdown.yml
+```
+
+The numbered `.Rmd` files contain the source material for the portfolio chapters. Chapters 1–8 cover the portfolio assignments, while Chapter 9 contains the references used throughout the portfolio. The `references.bib` file stores the bibliographic information used for citations and the reference list. The `data/` directory stores the datasets used in the analyses, while `code/` contains supporting files. Images and videos are stored separately. Finally, `docs/` contains the rendered output published through GitHub Pages.
 
 ## Rebuilding the website
 
